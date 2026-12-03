@@ -213,7 +213,7 @@ algo.glrnb <- function(disProgObj,
   # Add name and data name to control object
   algoName <- either(control$alpha == 0, "glrpois:", "glrnb:")
   control$name <- paste(algoName, control$change)
-  control$data <- paste(deparse(substitute(disProgObj)))
+  control$data <- deparse1(substitute(disProgObj))
   control$m    <- m
   control$mu0Model$fitted <- mod
 

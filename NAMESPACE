@@ -178,6 +178,7 @@ S3method(xts::as.xts, sts)   # delayed registration
 S3method(as.data.frame, sts) # see ?Methods_for_S3
 exportMethods(as.data.frame)
 export(tidy.sts)
+S3method(generics::tidy, sts)# delayed registration
 
 # more S4 generics, some with an equivalent S3-method, see ?Methods_for_S3
 exportMethods(dim, dimnames, frequency, start, year, epochInYear, "[")
@@ -203,7 +204,8 @@ export(autoplot.sts)
 S3method(ggplot2::autoplot, sts)  # delayed registration
 
 # outbreak detection algorithms (sts-interfaces)
-export(wrap.algo, farrington, bayes, rki, cusum, glrpois, glrnb, outbreakP, boda) # FIXME: rogerson, hmm ??
+export(wrap.algo, farrington, bayes, rki, cusum, glrpois, glrnb, outbreakP) # rogerson, hmm ??
+export(boda)
 export(earsC)
 export(farringtonFlexible)
 export(categoricalCUSUM, pairedbinCUSUM, pairedbinCUSUM.runlength)
@@ -240,7 +242,7 @@ export(algo.bayes, algo.bayes1, algo.bayes2, algo.bayes3,
        algo.rki, algo.rki1, algo.rki2, algo.rki3, algo.rkiLatestTimepoint,
        algo.rogerson)
 
-## auxiliary functions for algo.farrington (FIXME: why export these internals?)
+## auxiliary functions for algo.farrington
 export(algo.farrington.assign.weights,
        algo.farrington.fitGLM, algo.farrington.fitGLM.fast,
        algo.farrington.fitGLM.populationOffset, algo.farrington.threshold)
@@ -438,6 +440,10 @@ S3method(scores, hhh4)
 S3method(scores, oneStepAhead)
 S3method(calibrationTest, hhh4)
 S3method(calibrationTest, oneStepAhead)
+
+export(tidy.hhh4, glance.hhh4)
+S3method(generics::tidy,   hhh4) # delayed registration
+S3method(generics::glance, hhh4) # delayed registration
 
 ## methods for simulations from hhh4 fits
 S3method("[", hhh4sims)

@@ -1,7 +1,7 @@
 %\VignetteIndexEntry{twinstim: An endemic-epidemic modeling framework for spatio-temporal point patterns}
 %\VignetteEngine{knitr::knitr}
 %% additional dependencies beyond what is required for surveillance anyway:
-%\VignetteDepends{surveillance, xtable, grid, sf, polyclip, memoise, colorspace}
+%\VignetteDepends{surveillance, xtable, grid, sf, polyclip, memoise}
 %% 'sf' is not strictly required: sp:::is.projectedCRS() still has a fallback
 
 <<setup, cache = FALSE, include = FALSE, purl = FALSE>>=
@@ -1152,10 +1152,16 @@ and otherwise corresponds to the row index of the infective source.
 
 <<Rbib, include = FALSE, purl = FALSE>>=
 ## create automatic references for R packages
-knitr::write_bib( # produces UTF-8
-    c("memoise", "sp", "polyclip",
-      "xtable"),
-    file = "twinstim-R.bib", tweak = FALSE, prefix = "R:")
+## in UTF-8 encoding even in a Latin-1 locale
+writeLines(
+    enc2utf8(unlist(lapply(
+        c("memoise", "polyclip", "sp", "xtable"),
+        function (pkg) {
+            bib <- citation(pkg, auto = TRUE) # avoid flaky R-Forge URLs
+            bib$key <- paste0("R:", pkg)
+            toBibtex(bib)
+        }))),
+    "twinstim-R.bib", useBytes = TRUE)
 @
 
 % also using the installed bibliography (shared with the Rd system)

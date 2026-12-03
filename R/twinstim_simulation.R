@@ -1118,7 +1118,7 @@ as.twinstim.simEpidataCS <- function (x)
 intensityplot.simEpidataCS <- function (x, ...)
 {
     if (is.null(environment(x))) {
-        objname <- deparse(substitute(x))
+        objname <- deparse1(substitute(x))
         message("Setting up the model environment ...")
         x <- as.twinstim.simEpidataCS(x)
         try({

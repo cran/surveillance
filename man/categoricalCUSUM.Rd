@@ -77,11 +77,10 @@ categoricalCUSUM(stsObj,control = list(range=NULL,h=5,pi0=NULL,
   \bold{70} (10), 1-35. \doi{10.18637/jss.v070.i10}
 }
 \examples{
-## IGNORE_RDIFF_BEGIN
+\dontshow{## IGNORE_RDIFF_BEGIN}% version number in package startup message
 have_GAMLSS <- require("gamlss")
-## IGNORE_RDIFF_END
 
-if (have_GAMLSS) {
+if (have_GAMLSS) withAutoprint({
   ###########################################################################
   #Beta-binomial CUSUM for a small example containing the time-varying
   #number of positive test out of a time-varying number of total
@@ -159,7 +158,8 @@ if (have_GAMLSS) {
 
   #Index of the alarm
   which.max(alarms(surv[,1]))
-}
+})
+\dontshow{## IGNORE_RDIFF_END}
 }
 
 \author{M. \enc{Höhle}{Hoehle}}

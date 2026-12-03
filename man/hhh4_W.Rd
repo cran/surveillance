@@ -122,7 +122,10 @@ measlesModel <- list(
 set.seed(1)  # random intercepts are initialized randomly
 measlesFit <- hhh4(measlesWeserEms, measlesModel)
 summary(measlesFit)  # "neweights.d" is the decay parameter d
+
+## extract the decay parameter
 coefW(measlesFit)
+subset(tidy.hhh4(measlesFit), component == "weights")
 
 ## plot the spatio-temporal weights o_ji^-d / sum_k o_jk^-d
 ## as a function of adjacency order
@@ -138,7 +141,7 @@ plot(measlesFit, total = TRUE)
 
 if (surveillance.options("allExamples")) {
 
-## simpler model with autoregressive effects captured by the ne component
+## simpler model with autoregressive effects captured by the NE component
 measlesModel2 <- list(
     ne = list(f = ~ 1, weights = W_powerlaw(maxlag=5, from0=TRUE)),
     end = list(f = addSeason2formula(~-1 + ri(), S=1, period=52)),
@@ -152,10 +155,13 @@ plot(measlesFit2, type = "neweights", xlab = "adjacency order")
 ## (one could also try a purely autoregressive model)
 plot(measlesFit2, total = TRUE,
      legend.args = list(legend = c("epidemic", "endemic")))
-## almost the same RMSE as with separate AR and NE effects
+## almost the same RMSE as with separate AR and NE effects:
 c(rmse1 = sqrt(mean( residuals(measlesFit, "response")^2 )),
       # = sqrt(mean( scores(measlesFit, "ses")           ))
   rmse2 = sqrt(mean(residuals(measlesFit2, "response")^2)))
+## or use the 'modelsummary' package for a comparison based on tidy.hhh4():
+# modelsummary::modelsummary(list(measlesFit, measlesFit2),
+#                            shape = component + term ~ model)
 
 }
 }

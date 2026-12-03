@@ -9,9 +9,10 @@ Plotting the Events of an Epidemic over Time and Space
 
 \description{
 The \code{plot} method for class \code{"epidataCS"} either plots the
-number of events along the time axis (\code{epidataCSplot_time}) as a
-\code{hist()}, or the locations of the events in the observation region
-\code{W} (\code{epidataCSplot_space}).
+number of events along \code{"time"} (\code{epidataCSplot_time}),
+or the locations of the events across \code{"space"}
+(\code{epidataCSplot_space}), optionally restricted to a \code{subset}
+and usually stratified \code{by} type.
 The spatial plot can be enriched with tile-specific color levels to
 indicate attributes such as the population (using \code{\link[sp]{spplot}}).
 }
@@ -21,7 +22,8 @@ indicate attributes such as the population (using \code{\link[sp]{spplot}}).
 
 epidataCSplot_time(x, subset, by = type,
                    t0.Date = NULL, breaks = "stgrid", freq = TRUE,
-                   col = rainbow(nTypes), cumulative = list(),
+                   col = hcl.colors(nTypes, "Set 2"), border = NA,
+                   cumulative = list(),
                    add = FALSE, mar = NULL, xlim = NULL, ylim = NULL,
                    xlab = "Time", ylab = NULL, main = NULL,
                    panel.first = abline(h=axTicks(2), lty=2, col="grey"),
@@ -91,7 +93,9 @@ epidataCSplot_space(x, subset, by = type, tiles = x$W, pop = NULL,
   }
   \item{freq}{see \code{\link{hist}}, defaults to \code{TRUE}.}
   \item{col}{fill colour for the bars of the histogram, defaults to
-    the vector of \code{\link{rainbow}} colours.}
+    ColorBrewer's \dQuote{Set2} via \code{\link{hcl.colors}}.}
+  \item{border}{border colour for the bars of the histogram,
+    omitted by default.}
   \item{cumulative}{if a list (of style options),
     lines for the cumulative number of events (per type) will be
     added to the plot. Possible options are \code{axis} (logical),

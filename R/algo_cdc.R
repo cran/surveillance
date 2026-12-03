@@ -80,8 +80,8 @@ algo.cdc <- function(disProgObj, control = list(range = range, b=5, m=1, alpha=0
     count <- count + 1
   }
   #Add name and data name to control object.
-  control$name <- paste("cdc(",control$m*4,"*,",0,",",control$b,")",sep="")
-  control$data <- paste(deparse(substitute(disProgObj)))
+  control$name <- paste0("cdc(",control$m*4,"*,",0,",",control$b,")")
+  control$data <- deparse1(substitute(disProgObj))
 
   # Return the vectors-
   # as a special feature CDC objects contain an "aggr" identifier

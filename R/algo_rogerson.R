@@ -476,7 +476,7 @@ algo.rogerson <- function(disProgObj,
 
   #Add name and data name to control object.
   control$name <- paste("CUSUM Rogerson:",control$distribution)
-  control$data <- paste(deparse(substitute(disProgObj)))
+  control$data <- deparse1(substitute(disProgObj))
 
   # return alarm and upperbound vectors
   result <- list(alarm = alarm, upperbound = upperbound, disProgObj=disProgObj,control=c(control,list(h=h)))

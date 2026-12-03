@@ -1,7 +1,7 @@
 ################################################################################
 ### Conversion between "ts" and "sts", and from "sts" to "data.frame"
 ###
-### Copyright (C) 2014 Michael Hoehle, 2015-2017,2019-2021 Sebastian Meyer
+### Copyright (C) 2014 Michael Hoehle, 2015-2017,2019-2021,2026 Sebastian Meyer
 ###
 ### This file is part of the R package "surveillance",
 ### free software under the terms of the GNU General Public License, version 2,
@@ -49,11 +49,13 @@ as.xts.sts <- function (x, order.by = epoch(x, as.Date = TRUE), ...)
 
 ### Convert an "sts" object to a data frame suitable for regression
 
-as.data.frame.sts <- function(x, row.names = NULL, optional = FALSE, # from the generic
-                              tidy = FALSE, as.Date = x@epochAsDate, ...)
+as.data.frame.sts <- function(x, ...,
+                              tidy = FALSE, as.Date = x@epochAsDate)
 {
   if (tidy)
-    return(tidy.sts(x, ...))
+    return(tidy.sts(x))
+
+  chkDots(...) # warn about unsupported 'row.names'
 
   #Convert object to data frame and give names
   res <- data.frame("observed" = x@observed,

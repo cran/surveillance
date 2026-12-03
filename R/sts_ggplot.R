@@ -1,12 +1,15 @@
 ################################################################################
 ### Plot a surveillance time series ("sts") object using ggplot2
 ###
-### Copyright (C) 2018,2021 Sebastian Meyer
+### Copyright (C) 2018,2021,2026 Sebastian Meyer
 ###
 ### This file is part of the R package "surveillance",
 ### free software under the terms of the GNU General Public License, version 2,
 ### a copy of which is available at http://www.r-project.org/Licenses/.
 ################################################################################
+
+## ggplot2::aes_ is deprecated, unfortunately, so we need to do gymnastics ...
+utils::globalVariables(".data")
 
 autoplot.sts <- function (object, population = FALSE,
                           units = NULL, as.one = FALSE,
@@ -37,11 +40,11 @@ autoplot.sts <- function (object, population = FALSE,
 
     p <- ggplot2::ggplot(
         data = data,
-        mapping = ggplot2::aes_(x = ~date, y = ~observed, group = ~unit),
+        mapping = ggplot2::aes(x = .data$date, y = .data$observed, group = .data$unit),
         environment = parent.frame()
     )
     if (as.one) {
-        p <- p + ggplot2::geom_line(ggplot2::aes_(colour = ~unit))
+        p <- p + ggplot2::geom_line(ggplot2::aes(colour = .data$unit))
     } else {
         p <- p + ggplot2::geom_col(width = width) +
             ggplot2::facet_wrap(~unit, scales = scales, drop = TRUE)

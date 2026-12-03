@@ -96,7 +96,7 @@ stKtest <- function (object, eps.s = NULL, eps.t = NULL, B = 199,
     ## return test results
     structure(
         list(method = "Diggle et al (1995) K-function test for space-time clustering",
-             data.name = deparse(substitute(object)),
+             data.name = deparse1(substitute(object)),
              statistic = setNames(mctest$t0, "U"), # sum of residuals
              parameter = setNames(B, "B"), p.value = PVAL,
              pts = coordinates(object$events),
@@ -137,7 +137,7 @@ plot.stKtest <- function (x, which = c("D", "R", "MC"),
     ## D plots
     Dzero <- which[which %in% c("D", "D0")] == "D0"
     whichDzero <- match(Dzero, c(FALSE, TRUE))
-    omar <- par(mar = if (is.null(args.D[["mar"]])) c(2,2,par("mar")[3L],1) else args.D[["mar"]])
+    omar <- par(mar = args.D[["mar"]] %||% c(2,2,par("mar")[3L],1))
     mapply(
         FUN = function (z, Dzero, args) {
             defaultArgs <- list(

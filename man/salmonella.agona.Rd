@@ -4,9 +4,9 @@
 \title{Salmonella Agona cases in the UK 1990-1995}
 \description{
   Reported number of cases of the Salmonella Agona serovar in the UK
-  1990-1995. Note however
+  1990--1995. Note however
   that the counts do not correspond exactly to the ones used by
-  Farrington et. al (1996).
+  Farrington et al (1996).
 }
 \usage{data(salmonella.agona)}
 \format{

@@ -495,7 +495,7 @@ table(summary(imdepiC)$nSources)
 try(twinstim(epidemic = ~1, data = imdepiC))  # detects this problem
 ## let's assume spatially unbounded interaction
 imdepiC_infeps <- update(imdepiC, eps.s = Inf)
-(s <- summary(imdepiC_infeps))
+s <- summary(imdepiC_infeps)
 table(s$nSources)
 ## for 11 events, there is no prior event within eps.t = 30 days
 ## (which is certainly true for the first event)

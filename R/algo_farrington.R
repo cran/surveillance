@@ -451,7 +451,7 @@ algo.farrington <- function(disProgObj, control=list(
       preds <- predict(model,data,type="response",dispersion=model$phi)
 
       #Show a plot of the model fit.
-      plot(c(wtime, k), c(response,observed[k]),ylim=range(c(observed[data$wtime],lu)),,xlab="time",ylab="No. infected",main=paste("Prediction at time t=",k," with b=",control$b,",w=",control$w,sep=""),pch=c(rep(1,length(wtime)),16))
+      plot(c(wtime, k), c(response,observed[k]),ylim=range(c(observed[data$wtime],lu)), xlab="time",ylab="No. infected",main=paste("Prediction at time t=",k," with b=",control$b,",w=",control$w,sep=""),pch=c(rep(1,length(wtime)),16))
       #Add the prediction
       lines(data$wtime,preds,col=1,pch=2)
 
@@ -485,8 +485,8 @@ algo.farrington <- function(disProgObj, control=list(
   }#done looping over all time points
 
   #Add name and data name to control object.
-  control$name <- paste("farrington(",control$w,",",0,",",control$b,")",sep="")
-  control$data <- paste(deparse(substitute(disProgObj)))
+  control$name <- paste0("farrington(",control$w,",",0,",",control$b,")")
+  control$data <- deparse1(substitute(disProgObj))
   #Add information about predictive distribution
   control$pd   <- pd
 

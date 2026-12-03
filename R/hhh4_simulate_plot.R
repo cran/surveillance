@@ -269,7 +269,7 @@ plotHHH4sims_time <- function (
     stopifnot(is.list(matplot.args))
     matplot.args <- modifyList(
         list(y = ytMeans, type = "b", lty = 1, lwd = 3, pch = 20,
-             col = rainbow(nModels)),
+             col = hcl.colors(nModels, "Dark 3")),
         matplot.args)
     col <- rep_len(matplot.args$col, nModels)
 
@@ -290,8 +290,8 @@ plotHHH4sims_time <- function (
     if (individual) {
         for (i in seq_len(nModels))
             matlines(ytSim[[i]], lty=1, col=adjustcolor(col[i], alpha.f=0.1))
-        col <- ifelse(colSums(col2rgb(col)) == 0, "grey",
-                      adjustcolor(col, transform=diag(c(.5, .5, .5, 1))))
+        ## col <- ifelse(colSums(col2rgb(col)) == 0, "grey",
+        ##               adjustcolor(col, transform=diag(c(.5, .5, .5, 1))))
     }
 
     ## add means (or medians)

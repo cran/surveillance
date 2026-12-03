@@ -710,7 +710,7 @@ nowcast <- function(now, when, data, dEventCol="dHospital", dReportCol="dReport"
 
     #Check that its a ordinary Dirichlet
     for (i in (D-1):1) {
-      if (!all.equal(beta.star[i], alpha.star[i+1] + beta.star[i+1])) {
+      if (!isTRUE(all.equal(beta.star[i], alpha.star[i+1] + beta.star[i+1]))) {
         warning("Posterior at i=",i," is not an ordinary Dirichlet as it's supposed to be.")
       }
     }
@@ -762,7 +762,7 @@ nowcast <- function(now, when, data, dEventCol="dHospital", dReportCol="dReport"
 
     #Check that its a ordinary Dirichlet
     for (i in (D-1):1) {
-      if (!all.equal(beta.star[i], alpha.star[i+1] + beta.star[i+1])) {
+      if (!isTRUE(all.equal(beta.star[i], alpha.star[i+1] + beta.star[i+1]))) {
         warning("Posterior at i=",i," is not an ordinary Dirichlet as it's supposed to be.")
       }
     }
@@ -778,7 +778,7 @@ nowcast <- function(now, when, data, dEventCol="dHospital", dReportCol="dReport"
     alpha <- rev(c(alpha.star,beta.star[length(beta.star)]))
 
     #consistency check
-    if (!all.equal(rev(Egd(alpha.star,beta.star)),alpha/sum(alpha))) {
+    if (!isTRUE(all.equal(rev(Egd(alpha.star,beta.star)),alpha/sum(alpha)))) {
       stop("Problem. GD and Dirichlet do not correspond...")
     }
 

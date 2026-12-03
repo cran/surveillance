@@ -66,7 +66,7 @@ space-time clusters, Computational Statistics & Data Analysis,
 53(8):2817-2830.
 }
 \examples{
-if (require("splancs")) {
+if (requireNamespace("splancs")) {
     # load the data from package "splancs"
     data(burkitt, package="splancs")
 

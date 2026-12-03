@@ -54,7 +54,7 @@ simEpidata <- function (formula, data, id.col, I0.col, coords.cols,
             if (is.numeric(colidx)) {
                 tmp <- names(data)[colidx]
                 if (anyNA(tmp)) {
-                    stop("'", colarg, " = ", deparse(cl[[colarg]]), "': ",
+                    stop("'", colarg, " = ", deparse1(cl[[colarg]]), "': ",
                          "column index must be in [1; ", ncol(data),
                          "=ncol(data)]")
                 }

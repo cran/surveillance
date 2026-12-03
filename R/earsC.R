@@ -182,8 +182,8 @@ earsC <- function(sts, control = list(range = NULL, method = "C1",
    }
 
   #Copy administrative information
-  control$name <- paste("EARS_", method, sep = "")
-  control$data <- paste(deparse(substitute(sts)))
+  control$name <- paste0("EARS_", method)
+  control$data <- deparse1(substitute(sts))
   sts@control <- control
   sts@alarm[control$range, ] <- matrix(observed(sts)[control$range, ] > upperbound(sts)[control$range, ])
   return(sts[control$range, ])

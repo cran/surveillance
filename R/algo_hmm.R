@@ -112,7 +112,7 @@ algo.hmm <- function(disProgObj, control = list(range=range, Mtilde=-1, noStates
 
   #Add name and data name to control object.
   control$name <- paste("hmm:", control$trans)
-  control$data <- paste(deparse(substitute(disProgObj)))
+  control$data <- deparse1(substitute(disProgObj))
   #no need for hmm object -- control$hmm  <- hmm
 
   # return alarm and upperbound vectors

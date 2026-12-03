@@ -303,35 +303,35 @@ tiaf.exponential(nTypes = 1, validpars = NULL)
 \examples{
 # constant temporal dispersal
 tiaf.constant()
-# step function kernel
-tiaf.step(c(3,7), maxRange=14, nTypes=2)
-# exponential temporal decay
-tiaf.exponential()
+# type-specific step function kernel
+tiaf.step(c(3,7), maxRange=14, nTypes=2)$npars  # 4 parameters (2 per type)
+# exponential temporal decay function
+tiaf.exponential()$g
 
 # Type-dependent Gaussian spatial interaction function using an adaptive
 # two-dimensional midpoint-rule to integrate it over polygonal domains
-siaf.gaussian(2, F.adaptive=TRUE)
+str(siaf.gaussian(2, F.adaptive=TRUE))
 
 # Single-type Gaussian spatial interaction function (using polyCub.iso)
-siaf.gaussian()
+siaf.gaussian()$f
 
 # Exponential kernel
-siaf.exponential()
+siaf.exponential()$f
 
 # Power-law kernel
-siaf.powerlaw()
+siaf.powerlaw()$f
 
 # Power-law kernel with fixed sigma = 1
-siaf.powerlaw1()
+siaf.powerlaw1()$f
 
 # "lagged" power-law
-siaf.powerlawL()
+siaf.powerlawL()$f
 
 # (reparametrized) t-kernel
-siaf.student()
+siaf.student()$f
 
 # step function kernel
-siaf.step(c(10,20,50), maxRange=100)
+siaf.step(c(10,20,50), maxRange=100)$f
 }
 
 \keyword{models}

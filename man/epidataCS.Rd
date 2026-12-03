@@ -340,7 +340,9 @@ data("imdepi")
 
 ## print and summary
 print(imdepi, n=5, digits=2)
+\dontshow{## IGNORE_RDIFF_BEGIN}% "NA's" in R < 4.6.0
 print(s <- summary(imdepi))
+\dontshow{## IGNORE_RDIFF_END}
 plot(s$counter,  # same as 'as.stepfun(imdepi)'
      xlab = "Time [days]", ylab="Number of infectious individuals",
      main=paste("Time course of the number of infectious individuals",
@@ -382,16 +384,16 @@ load(system.file("shapes", "districtsD.RData", package="surveillance"),
 ## extract point pattern of events from the "imdepi" data
 ## a) as a data frame with coordinate columns via marks()
 eventsData <- marks(imdepi)
+head(eventsData)
 ## b) as a Spatial object via the coerce-method
 events <- as(imdepi, "SpatialPointsDataFrame")
+head(events)
 
 ## plot observation region with events
 % might load 'sf' but should succeed without (<https://github.com/r-spatial/evolution/issues/10>)
 plot(stateD, axes=TRUE); title(xlab="x [km]", ylab="y [km]")
 points(events, pch=unclass(events$type), cex=0.5, col=unclass(events$type))
 legend("topright", legend=levels(events$type), title="Type", pch=1:2, col=1:2)
-
-summary(events)
 
 ## space-time grid with endemic covariates
 head(stgrid <- imdepi$stgrid[,-1])

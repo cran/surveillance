@@ -99,6 +99,8 @@ stsplot_space(x, tps = NULL, map = x@map, population = NULL,
     a vector of fill colors, sufficiently long to serve all levels
     (determined by \code{at}).
     \dQuote{Heat} colors are used by default (\code{NULL}).
+    A higher-contrast alternative is
+    \code{\link{hcl.colors}(n=10, palette="YlOrRd", rev=TRUE)}.
   }
   \item{colorkey}{
     a list describing the color key, see

@@ -184,12 +184,12 @@ nobs(imdepifit)
 (s <- summary(imdepifit, correlation=TRUE, symbolic.cor=TRUE, runtime=TRUE))
 
 # create LaTeX code of coefficient table
-if (require("xtable"))
+if (requireNamespace("xtable"))
   toLatex(s, digits=2)
 \dontshow{.opt <- options(xtable.comment = FALSE)}
 # or using the xtable-method (which produces rate ratios)
-if (require("xtable"))
-  xtable(s)
+if (requireNamespace("xtable"))
+  xtable::xtable(s)
 \dontshow{options(.opt)}
 }
 

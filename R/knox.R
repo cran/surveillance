@@ -69,8 +69,8 @@ knox <- function (dt, ds, eps.t, eps.s, simulate.p.value = TRUE, B = 999, ...)
     ## return test results
     structure(
         list(method = METHOD,
-             data.name = paste("dt =", deparse(substitute(dt)),
-                               "and ds =", deparse(substitute(ds))),
+             data.name = paste("dt =", deparse1(substitute(dt)),
+                               "and ds =", deparse1(substitute(ds))),
              statistic = setNames(STATISTIC, "number of close pairs"),
              parameter = PARAMETER, p.value = PVAL, alternative = "greater",
              null.value = setNames(expected, "number"),

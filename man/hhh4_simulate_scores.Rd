@@ -53,6 +53,12 @@ Calculate proper scoring rules based on simulated predictive distributions.
   estimation as implemented in the \R package \CRANpkg{scoringRules}.
 }
 
+\value{
+  a numeric vector (for a univariate model, single score, and \code{drop=TRUE})
+  or a numeric array (where the last index corresponds to the scores
+  selected by \code{which}).
+}
+
 \author{
   Sebastian Meyer
 }

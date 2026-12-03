@@ -238,10 +238,10 @@ nowcast(now, when, data, dEventCol="dHospital", dReportCol="dReport",
 
 \note{
   Note: The \code{bayes.trunc.ddcp} uses the JAGS software together with
-  the \R package \pkg{runjags} to handle the parallelization of
+  the \R package \CRANpkg{runjags} to handle the parallelization of
   the MCMC using the \code{"rjparallel"} method of
   \code{\link[runjags]{run.jags}}, which additionally requires the
-  \pkg{rjags} package. You need to manually install
+  \CRANpkg{rjags} package. You need to manually install
   JAGS on your computer for the package to work -- see
   \url{https://mcmc-jags.sourceforge.io/}
   and the documentation of \pkg{runjags} for details.
@@ -283,7 +283,7 @@ plot(nc,xaxis.tickFreq=list("\%d"=atChange,"\%m"=atChange),
 
 \dontrun{
 ### Using runjags to do a Bayesian model with changepoint(s)
-### -- this might take a while
+### -- this might take a while and needs adjustments for JAGS version 5
 nc.control.ddcp <- modifyList(nc.control,
                     list(gd.prior.kappa=0.1,
                          ddcp=list(ddChangepoint=as.Date(c("2011-05-23")),

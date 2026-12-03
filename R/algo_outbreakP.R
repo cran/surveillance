@@ -163,8 +163,8 @@ algo.outbreakP <- function(disProgObj, control = list(range = range, k=100, ret=
   }
 
   #Add name and data name to control object.
-  control$name <- paste("outbreakP(",control$k,")",sep="")
-  control$data <- paste(deparse(substitute(disProgObj)))
+  control$name <- paste0("outbreakP(",control$k,")")
+  control$data <- deparse1(substitute(disProgObj))
 
   # return alarm and upperbound vectors
   result <- list(alarm = alarm, upperbound = upperbound, disProgObj=disProgObj, control=control)

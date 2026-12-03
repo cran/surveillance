@@ -1,7 +1,7 @@
 ################################################################################
 ### Standard methods for "hhh4" fits
 ###
-### Copyright (C) 2010-2012 Michaela Paul, 2012-2025 Sebastian Meyer
+### Copyright (C) 2010-2012 Michaela Paul, 2012-2026 Sebastian Meyer
 ###
 ### This file is part of the R package "surveillance",
 ### free software under the terms of the GNU General Public License, version 2,
@@ -16,21 +16,19 @@ print.hhh4 <- function (x, digits = max(3, getOption("digits")-3), ...)
         return(invisible(x))
     }
     if (!is.null(x$call)) {
-        cat("\nCall: \n", paste(deparse(x$call), sep = "\n", collapse = "\n"),
+        cat("\nCall:\n", paste(deparse(x$call), collapse = "\n"),
             "\n\n", sep = "")
     }
     if (x$dim["random"] > 0) {
         cat('Random effects:\n')
-        .printREmat(if (is.null(x$REmat)) .getREmat(x) else x$REmat,
-                    digits = digits)
+        .printREmat(x$REmat %||% .getREmat(x), digits = digits)
         cat("\nFixed effects:\n")
     } else if (x$dim["fixed"] > 0) {
         cat("Coefficients:\n")
     }
     if (x$dim["fixed"] > 0) {
         print.default(
-            format(if (is.null(x$fixef)) fixef.hhh4(x, ...) else x$fixef,
-                   digits=digits),
+            format(x$fixef %||% fixef.hhh4(x, ...), digits = digits),
             quote = FALSE, print.gap = 2)
     } else cat("No coefficients\n")
     cat("\n")
@@ -115,8 +113,7 @@ print.summary.hhh4 <- function (x, digits = max(3, getOption("digits")-3), ...)
 
 terms.hhh4 <- function (x, ...)
 {
-    if (is.null(x$terms))
-        interpretControl(x$control,x$stsObj) else x$terms
+    x$terms %||% interpretControl(x$control, x$stsObj)
 }
 
 nobs.hhh4 <- function (object, ...) {
@@ -230,12 +227,19 @@ getCoefIdxRenamed <- function (coefnames, reparamPsi=TRUE, idx2Exp=NULL,
         idxLogCovar <- grep(".log(", coefnames, fixed = TRUE)
         idx2Exp <- setdiff(seq_along(coefnames), c(idxLogCovar, idxPsi, idxAS))
     } else if (length(idx2Exp)) {
-        stopifnot(is.vector(idx2Exp, mode = "numeric"))
+        if (is.character(idx2Exp)) {
+            idx2Exp <- match(idx2Exp, coefnames)
+            if (anyNA(idx2Exp))
+                stop("some 'idx2Exp' did not match coefficient names",
+                     call. = FALSE)
+        } else
+            stopifnot(is.vector(idx2Exp, mode = "numeric"),
+                      idx2Exp %in% seq_along(coefnames))
         ## index sets must be disjoint
         if (length(idxOverlap <- intersect(c(idxPsi, idxAS), idx2Exp))) {
             if (warn)
-                warning("following 'idx2Exp' were ignored due to overlap: ",
-                        paste(idxOverlap, collapse=", "))
+                warning("some 'idx2Exp' were ignored due to overlap: ",
+                        paste(idxOverlap, collapse=", "), call. = FALSE)
             idx2Exp <- setdiff(idx2Exp, idxOverlap)
         }
     }
@@ -284,24 +288,23 @@ ranef.hhh4 <- function (object, tomatrix = FALSE, intercept = FALSE, ...)
     return(mat)
 }
 
-## adaption of stats::confint.default authored by the R Core Team
 confint.hhh4 <- function (object, parm, level = 0.95,
                           reparamPsi=TRUE, idx2Exp=NULL, amplitudeShift=FALSE,
                           ...)
 {
-    cf <- coef.hhh4(object, se=TRUE, reparamPsi=reparamPsi, idx2Exp=idx2Exp,
+    ## FIXME? Transforming the raw CIs afterwards would avoid negative limits.
+    cf <- coef.hhh4(object, se=TRUE, reparamPsi=reparamPsi,
+                    idx2Exp=idx2Exp, # usually NULL, and take exp(ci)
                     amplitudeShift=amplitudeShift, ...)
-    ## CAVE: random intercepts have no names (all "")
-    if (missing(parm))
-        parm <- seq_len(nrow(cf))
-    pnames <- if (is.numeric(parm)) rownames(cf)[parm] else parm
+    ## Note: random intercepts had no names (all "") in surveillance < 1.8-2
+    pnames <- if (missing(parm)) rownames(cf)
+              else if (is.numeric(parm)) rownames(cf)[parm]
+              else parm
     a <- (1 - level)/2
     a <- c(a, 1 - a)
     pct <- paste(format(100*a, trim=TRUE, scientific=FALSE, digits=3), "%")
-    fac <- qnorm(a)
-    ci <- array(NA, dim = c(length(parm), 2L), dimnames = list(pnames, pct))
-    ses <- cf[parm,2]
-    ci[] <- cf[parm,1] + ses %o% fac
+    ci <- cf[parm,1] + cf[parm,2] %o% qnorm(a)  # drops a single row name
+    dimnames(ci) <- list(pnames, pct)
     ci
 }
 

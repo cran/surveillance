@@ -1,7 +1,7 @@
 ################################################################################
 ### Snapshot map (spplot) of an sts-object or matrix of counts
 ###
-### Copyright (C) 2013-2014,2016,2017,2020,2021 Sebastian Meyer
+### Copyright (C) 2013-2014,2016,2017,2020,2021,2026 Sebastian Meyer
 ###
 ### This file is part of the R package "surveillance",
 ### free software under the terms of the GNU General Public License, version 2,
@@ -64,7 +64,8 @@ stsplot_space <- function (x, tps = NULL, map = x@map, population = NULL,
     if (is.null(col.regions)) {
         separate0 <- is.null(population) && at[1] == 0 && at[2] <= 1
         col.regions <- c(if (separate0) "white",
-                         .hcl.colors(length(at)-1-separate0))
+                         ## subset as in lattice::level.colors()
+                         heat33[round(seq(1L, 33L, length.out=length(at)-1-separate0))])
     }
     ## colorkey settings
     if (!missing(colorkey) && is.list(colorkey))
@@ -125,7 +126,7 @@ parse_population_argument <- function (population, x)
             stop("'dim(population)' does not match the data dimensions")
     } else if (isScalar(population)) { # a unit, e.g., per 1000 inhabitants
         if (!inherits(x, "sts"))
-            stop("'", deparse(substitute(x)), "' is no \"sts\" object; ",
+            stop("'", deparse1(substitute(x)), "' is no \"sts\" object; ",
                  "population numbers must be supplied")
         population <- population(x) / population
     } else { # region-specific population numbers (as in surveillance <= 1.12.2)

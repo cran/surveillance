@@ -8,6 +8,7 @@ knitr::opts_chunk$set(fig.path="plots/monitoringCounts-",
                       error = FALSE, warning = FALSE, message = FALSE)
 knitr::render_sweave()             # use Sweave environments
 knitr::set_header(highlight = '')  # no \usepackage{Sweave} (part of jss class)
+options(prompt = "R> ", continue = "+  ", useFancyQuotes = FALSE)  # JSS
 options(xtable.booktabs = TRUE, xtable.comment = FALSE)
 @ 
 
@@ -115,7 +116,6 @@ dir.create("plots", showWarnings=FALSE)
 dir.create("monitoringCounts-cache", showWarnings=FALSE)
 ## load packages
 library('surveillance')
-library('gamlss')
 @
 \label{sec:1}
 
@@ -173,10 +173,10 @@ Using the \texttt{ts} class as intermediate step also allows the conversion betw
 <<echo=FALSE>>=
 # This code is the one used for the Salmon et al. (2016) JSS article.
 # Using this code all examples from the article can be reproduced.
-# computeALL is FALSE to avoid the computationally intensive parts
+# computeALL defaults to FALSE to avoid the computationally intensive parts
 # of the code (simulations to find a threshold value for categoricalCUSUM,
 # INLA-driven BODA) but one can set it to TRUE to have it run.
-computeALL <- FALSE
+computeALL <- isTRUE(as.logical(Sys.getenv("_R_SURVEILLANCE_ALL_EXAMPLES_", FALSE)))
 @
 <<echo=FALSE, purl=FALSE>>=
 # Define plot parameters
@@ -870,18 +870,16 @@ Figure~\ref{fig:cat1}. We use 2004--2012 data to estimate the \textit{in-control
 
 <<cat>>=
 data("salmHospitalized")
-isoWeekYearData <- isoWeekYear(epoch(salmHospitalized))
-dataBefore2013 <- which(isoWeekYearData$ISOYear < 2013)
-data2013 <- which(isoWeekYearData$ISOYear == 2013)
-dataEarly2014 <- which(isoWeekYearData$ISOYear == 2014
-                       & isoWeekYearData$ISOWeek <= 4)
-phase1 <- dataBefore2013
-phase2 <- c(data2013, dataEarly2014)
-
-salmHospitalized.df <- cbind(as.data.frame(salmHospitalized),
-                             weekNumber = isoWeekYearData$ISOWeek)
-names(salmHospitalized.df) <- c("y", "t", "state", "alarm", "upperbound", "n",
-                                "freq", "epochInPeriod", "weekNumber")
+salmHospitalized.df <- with(
+    tidy.sts(salmHospitalized),
+    ## select and rename columns:
+    data.frame(y = observed, n = population, t = epoch,
+               year = year, weekNumber = epochInYear,
+               epochInPeriod = epochInPeriod)
+)
+phase1 <- with(salmHospitalized.df, which(year < 2013))
+phase2 <- with(salmHospitalized.df,
+               which((year == 2013) | (year == 2014 & weekNumber <= 4)))
 @
 
 We assume that the number of hospitalized cases follows a beta-binomial distribution, i.e.,
@@ -924,14 +922,14 @@ each year. The variable \code{epochInPeriod} takes into account the fact that no
 
 
 <<catbis, results='hide'>>=
-vars <- c( "y", "n", "t", "epochInPeriod", "weekNumber")
+library("gamlss")
 m.bbin <- gamlss(cbind(y, n-y) ~ 1 + t
                  + sin(2 * pi * epochInPeriod) + cos(2 * pi * epochInPeriod)
                  + sin(4 * pi * epochInPeriod) + cos(4 * pi * epochInPeriod)
                  + I(weekNumber == 1) + I(weekNumber == 2),
                  sigma.formula =~ 1,
                  family = BB(sigma.link = "log"),
-                 data = salmHospitalized.df[phase1, vars])
+                 data = salmHospitalized.df[phase1,])
 @
 
 The change we aim to detect is defined by a multiplicative change of odds, from $\frac{\pi_t^0}{(1-\pi_t^0)}$ to $R\cdot\frac{\pi_t^0}{(1-\pi_t^0)}$ with $R>0$, similar to what was done in~\citet{Steiner1999} for the logistic regression model.
@@ -947,7 +945,7 @@ We use the GAMLSS to predict the mean of the \textit{in-control} and \textit{out
 <<cat2>>=
 R <- 2
 h <- 2
-pi0 <- predict(m.bbin, newdata = salmHospitalized.df[phase2, vars],
+pi0 <- predict(m.bbin, newdata = salmHospitalized.df[phase2,],
                type = "response")
 pi1 <- plogis(qlogis(pi0) + log(R))
 pi0m <- rbind(pi0, 1 - pi0)
@@ -1017,7 +1015,7 @@ h.grid <- seq(1, 10, by = 0.5)
 <<cath,eval=FALSE,echo=TRUE,purl=FALSE>>=
 simone <- function(sts, h) {
   y <- rBB(length(phase2), mu = pi0m[1, , drop = FALSE],
-           bd = population(sts)[phase2, ],
+           bd = population(sts)[phase2, 1],
            sigma = exp(m.bbin$sigma.coefficients),
            fast = TRUE)
   observed(sts)[phase2, ] <- cbind(y, population(sts)[phase2, 1] - y)
@@ -1428,8 +1426,9 @@ The \proglang{R} package \pkg{surveillance} was initially created as an implemen
 routine collected public health surveillance data. Throughout the years it has more and more also become a tool for the use of surveillance in routine practice. The
 presented description aimed at showing the potential of the package for aberration detection. Other functions offered by the package for modeling~\citep{meyer.etal2017}, nowcasting~\citep{hoehle-heiden} or
 back-projection of incidence cases~\citep{becker_marschner93} are documented elsewhere and contribute to widening the scope of possible analysis in infectious disease
-epidemiology when using \pkg{surveillance}. Future areas of interest for the package are, e.g., to better take into account the multivariate and hierarchical structure of the data streams analysed. Another important topic is the adjustment for reporting delays when performing the surveillance~\citep{Maelle}. The package can be obtained from CRAN and resources for learning its use are listed in the documentation section of the project
-(\url{https://surveillance.R-Forge.R-project.org/}). As all \proglang{R} packages, \pkg{surveillance} is distributed with a manual describing each function with corresponding examples. The manual, the present article and two previous ones~\citep{hoehle-2007, hoehle-mazick-2010} form a good basis for getting started with the package. The data and analysis of the present manuscript are accessible as the vignette \texttt{"monitoringCounts.Rnw"} in the package.
+epidemiology when using \pkg{surveillance}. Future areas of interest for the package are, e.g., to better take into account the multivariate and hierarchical structure of the data streams analysed. Another important topic is the adjustment for reporting delays when performing the surveillance~\citep{Maelle}.
+The package can be obtained from CRAN and resources for learning its use are listed on the project website (\url{https://EE-hub.codeberg.page/surveillance/}, formerly \verb|https://surveillance.R-Forge.R-project.org/|).
+As all \proglang{R} packages, \pkg{surveillance} is distributed with a manual describing each function with corresponding examples (see the \proglang{R} help \code{package?surveillance} for an overview). The manual, the present article and two previous ones~\citep{hoehle-2007, hoehle-mazick-2010} form a good basis for getting started with the package. The data and analysis of the present manuscript are accessible as \code{vignette("monitoringCounts")} in the package.
 
 Since all functionality is available just at the cost of learning \proglang{R} we hope that parts of the package can be useful in health facilities around the world. Even though the package is tailored for surveillance in public health contexts, properties such as overdispersion, low counts, presence of past outbreaks, apply to a wide range of count and categorical time series in other surveillance contexts such as financial surveillance~\citep{frisen2008financial}, occupational safety monitoring~\citep{accident} or environmental surveillance~\citep{Radio}.
 
@@ -1437,8 +1436,12 @@ Other \proglang{R} packages can be worth of interest to \pkg{surveillance} users
 \pkg{qcc}~\citep{qcc}. The package \pkg{strucchange} allows detecting structural changes in general parametric models including GLMs~\citep{strucchange}, while the package
 \pkg{tscount} provides methods for regression and (retrospective) intervention analysis for count time series based on GLMs~\citep{tscount, liboschik_tscount_2015} . For epidemic modelling and
 outbreaks, packages such as \pkg{EpiEstim}~\citep{EpiEstim}, \pkg{outbreaker}~\citep{outbreaker} and \pkg{OutbreakTools}~\citep{OutbreakTools} offer good functionalities
-for investigating outbreaks that may for instance have been detected through to the use of \pkg{surveillance}. They are listed on the website of the \textit{R Epidemics Consortium}
-(\url{https://www.repidemicsconsortium.org/}) that was initiated for compiling information about \proglang{R} tools useful for infectious diseases epidemiology. Another software of interest for aberration detection is \pkg{SaTScan}~\citep{SaTScan} which allows the detection of spatial, temporal and space-time clusters of events -- note that it is not a \proglang{R} package.
+for investigating outbreaks that may for instance have been detected through to the use of \pkg{surveillance}.
+% They are listed on the website of the \textit{R Epidemics Consortium}
+% (\url{https://www.repidemicsconsortium.org/}) that was initiated for
+% compiling information about \proglang{R} tools useful for infectious
+% diseases epidemiology.
+Another software of interest for aberration detection is \pkg{SaTScan}~\citep{SaTScan} which allows the detection of spatial, temporal and space-time clusters of events -- note that it is not a \proglang{R} package.
 
 Code contributions to the package are very welcome as well as feedback and suggestions for improving the package.
 

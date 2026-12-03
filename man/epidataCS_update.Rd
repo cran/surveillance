@@ -71,20 +71,19 @@ copied from the new \code{stgrid}.
 \examples{
 data("imdepi")
 
-## assume different interaction ranges and simplify polygons
-imdepi2 <- update(imdepi, eps.t = 20, eps.s = Inf, nCircle2Poly = 16)
-    
-(s <- summary(imdepi))
-(s2 <- summary(imdepi2))
-## The update reduced the number of infectives (along time)
-## because the length of the infectious periods is reduced. It also 
-## changed the set of potential sources of transmission for each
-## event, since the interaction is shorter in time but wider in space
-## (eps.s=Inf means interaction over the whole observation region).
+## modify interaction ranges: shorter but over the whole observation region
+imdepi2 <- update(imdepi, eps.t = 20, eps.s = Inf)
 
-## use a time-constant grid
-imdepi3 <- update(imdepi, stgrid = subset(imdepi$stgrid, BLOCK == 1, -stop))
-(s3 <- summary(imdepi3)) # "1 time block"
+## Note: this reduces the number of infectives per time point
+plot(as.stepfun(imdepi))
+lines(as.stepfun(imdepi2), col = 2)
+## and affects the set of potential sources for each event:
+table("imdepi"  = summary(imdepi) $nSources,
+      "imdepi2" = summary(imdepi2)$nSources)
+
+## switch to a time-constant grid
+imdepi3 <- update(imdepi2, stgrid = subset(imdepi2$stgrid, BLOCK == 1, -stop))
+imdepi3 # "1 time block"
 }
 
 \keyword{manip}

@@ -5,7 +5,7 @@ test_that("determineSources() yields same result as old implementation", {
     expect_identical(sources0, imdepi$events$.sources)
     sources1 <- surveillance:::determineSources(
         imdepi$events$time, imdepi$events$eps.t,
-        coordinates(imdepi$events), imdepi$events$eps.s,
+        sp::coordinates(imdepi$events), imdepi$events$eps.s,
         imdepi$events$type, imdepi$qmatrix
         )
     expect_identical(sources1, imdepi$events$.sources)

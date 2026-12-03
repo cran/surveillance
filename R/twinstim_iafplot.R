@@ -12,8 +12,8 @@
 iafplot <- function (object, which = c("siaf", "tiaf"), types = NULL,
     scaled = c("intercept", "standardized", "no"), truncated = FALSE, log = "",
     conf.type = if (length(pars) > 1) "MC" else "parbounds",
-    conf.level = 0.95, conf.B = 999,
-    xgrid = 101, col.estimate = rainbow(length(types)), col.conf = col.estimate,
+    conf.level = 0.95, conf.B = 999, xgrid = 101,
+    col.estimate = hcl.colors(length(types), "Dark 3"), col.conf = col.estimate,
     alpha.B = 0.15, lwd = c(3,1), lty = c(1,2),
     verticals = FALSE, do.points = FALSE,
     add = FALSE, xlim = NULL, ylim = NULL, xlab = NULL, ylab = NULL,
@@ -227,12 +227,9 @@ iafplot <- function (object, which = c("siaf", "tiaf"), types = NULL,
             } else { # Monte-Carlo sample of parameter values
                 if (is.na(conf.level)) {
                     stopifnot(alpha.B >= 0, alpha.B <= 1)
-                    .col <- col2rgb(col.conf[i], alpha=TRUE)[,1]
-                    .col["alpha"] <- round(alpha.B*.col["alpha"])
-                    .col <- do.call("rgb", args=c(as.list(.col),
-                                           maxColorValue = 255))
                     matlines(x=xgrid, y=fvalsSample, type="l", lty=lty[2],
-                             col=.col, lwd=lwd[2]) # returns NULL
+                             col=adjustcolor(col.conf[i], alpha.f=alpha.B),
+                             lwd=lwd[2]) # returns NULL
                 } else {
                     t(apply(fvalsSample, 1, quantile,
                             probs=c(0,conf.level) + (1-conf.level)/2))

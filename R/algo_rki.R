@@ -102,8 +102,8 @@ algo.rki <- function(disProgObj, control = list(range = range, b = 2, w = 4, act
   }
 
   #Add name and data name to control object.
-  control$name <- paste("rki(",control$w,",",control$w*control$actY,",",control$b,")",sep="")
-  control$data <- paste(deparse(substitute(disProgObj)))
+  control$name <- paste0("rki(",control$w,",",control$w*control$actY,",",control$b,")")
+  control$data <- deparse1(substitute(disProgObj))
 
   # return alarm and upperbound vectors
   result <- list(alarm = alarm, upperbound = upperbound, disProgObj=disProgObj, control=control)

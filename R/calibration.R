@@ -33,7 +33,7 @@ calibrationTest.default <- function (x, mu, size = NULL,
     res <- list(
         method = paste0("Calibration Test for Count Data (based on ",
             toupper(which), ")"),
-        data.name = deparse(substitute(x)),
+        data.name = deparse1(substitute(x)),
         statistic = c("z" = z),
         parameter = c("n" = length(x)),
         p.value = p

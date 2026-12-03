@@ -61,6 +61,11 @@ boda(sts, control = list(
   }
 }
 
+\value{
+  the \code{sts} object with updated \code{\link{alarms}} and
+  \code{\link{upperbound}}, limited to \code{control$range}.
+}
+
 \note{
   This function requires the \R package \pkg{INLA}, which is currently
   \emph{not} available from CRAN. It can be obtained from INLA's own

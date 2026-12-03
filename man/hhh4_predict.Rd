@@ -43,7 +43,7 @@
 \examples{
 ## simulate simple seasonal noise with reduced baseline for t >= 60
 t <- 0:100
-y <- rpois(length(t), exp(3 + sin(2*pi*t/52) - 2*(t >= 60)))
+y <- rpois(length(t), exp(3 + 0.5 * sin(2*pi*t/52) - 2*(t >= 60)))
 obj <- sts(y)
 plot(obj)
 
@@ -51,7 +51,9 @@ plot(obj)
 fit <- hhh4(obj, list(end = list(f = addSeason2formula(~lock)),
                       data = list(lock = as.integer(t >= 60)),
                       family = "Poisson"))
-coef(fit, amplitudeShift = TRUE, se = TRUE)
+coeftab <- tidy.hhh4(fit, amplitudeShift = TRUE, conf.int = TRUE)
+coeftab$true <- c(3, -2, 0.5, 0)
+print(coeftab, digits = 3)  # CIs cover true values
 
 ## compute predictions for a subset of the time points
 stopifnot(identical(predict(fit), fitted(fit)))

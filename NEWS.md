@@ -1,3 +1,39 @@
+# surveillance 1.27.0 (2026-12-03)
+
+## New Features
+
+- New **broom**-style `tidy.hhh4()` and `glance.hhh4()` methods to
+  simplify post-processing of "hhh4" fits using external tools such as
+  [**modelsummary**](https://CRAN.R-project.org/package=modelsummary).
+
+- Argument `idx2Exp` of `coef.hhh4()` et al. can now also be a character
+  vector naming the parameters to be exponentiated.
+
+- `as.data.frame.sts()` is better documented, jointly with `tidy.sts()`.
+
+- `plotHHH4_ri()`, `plotHHH4_maps()`, `plotHHH4sims_time()`,
+  `iafplot()`, and `plot.epidataCS()` now default
+  to nicer/canonical `hcl.colors()` (available since R 3.6.0).
+
+- `epidataCSplot_time()` gains argument `border` with default `NA`,
+  now omitting the border around the filled histogram bars.
+
+## Package Infrastructure
+
+- After 19 years of package development on R-Forge,
+  the SVN repository has now been migrated to a Git project hosted on
+  Codeberg: <https://codeberg.org/EE-hub/surveillance>.
+  The package startup message pointing to the website has been removed.
+
+- Reference output from running the examples as part of `R CMD check`
+  is now saved in `tests/Examples` of the source package tarball.
+
+## Bug Fixes
+
+- `autoplot.sts()` accommodates changes in **ggplot2**
+  (deprecation of `ggplot::aes_()`).
+
+
 # surveillance 1.26.1 (2026-07-30)
 
 This is a maintenance release, improving documentation and updating
@@ -331,7 +367,7 @@ issues and increasing test coverage for rarely used functionality.
 
 ## Documentation
 
-- The project website at <https://surveillance.R-Forge.R-project.org/>
+- The project website at `https://surveillance.R-Forge.R-project.org/`
   has been overhauled using [**pkgdown**](https://pkgdown.r-lib.org/).
 
 ## Bug Fixes
@@ -2827,9 +2863,6 @@ package on CRAN in November 2005 for R 2.2.0.
 
 
 # surveillance 0.9-10
-
-- Current status: Development version available from
-  <http://surveillance.r-forge.r-project.org/>
 
 - Rewriting of the plot.sts.time.one function to use polygons
   instead of lines for the number of observed cases. Due cause

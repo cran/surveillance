@@ -214,7 +214,7 @@ getModel.simEpidata <- function (object, ...)
 getModel.twinSIR <- function (object, ...)
 {
     if (is.null(model <- object[["model"]])) {
-        stop("'", deparse(substitute(object)), "' does not contain the 'model' ",
+        stop("'", deparse1(substitute(object)), "' does not contain the 'model' ",
              "component (use 'model = TRUE' when calling 'twinSIR')")
     }
     return(model)

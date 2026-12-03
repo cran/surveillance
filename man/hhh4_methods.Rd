@@ -10,6 +10,8 @@
 \alias{fixef.hhh4}
 \alias{ranef.hhh4}
 \alias{coeflist.hhh4}
+\alias{tidy.hhh4}
+\alias{glance.hhh4}
 \alias{confint.hhh4}
 \alias{residuals.hhh4}
 %% internal methods without need for documentation
@@ -21,11 +23,13 @@ Print, Summary and other Standard Methods for \code{"hhh4"} Objects
 }
 
 \description{
-Besides \code{print} and \code{summary} methods there are also some standard
-extraction methods defined for objects of class \code{"hhh4"} resulting
-from a call to \code{\link{hhh4}}.
-The implementation is illustrated in Meyer et al. (2017, Section 5),
+Standard \code{print}, \code{summary} and
+extraction methods for \code{\link{hhh4}} fits
+as is illustrated in Meyer et al. (2017, Section 5),
 see \vignette{hhh4_spacetime}.
+Newer \pkg{broom}-style \code{\link[generics]{tidy}} and
+\code{\link[generics]{glance}} methods are also provided
+but should be considered experimental.
 }
 
 \usage{
@@ -37,6 +41,13 @@ see \vignette{hhh4_spacetime}.
 \method{fixef}{hhh4}(object, ...)
 \method{ranef}{hhh4}(object, tomatrix = FALSE, intercept = FALSE, ...)
 \method{coeflist}{hhh4}(x, ...)
+
+## tidy() and glance() methods are exported
+## and potentially registered via {generics}
+tidy.hhh4(x, effects = c("fixed", "random"),
+          idx2Exp = NULL, amplitudeShift = FALSE,
+          conf.int = FALSE, conf.level = 0.95, ...)
+glance.hhh4(x, ...)
 
 \method{formula}{hhh4}(x, ...)
 \method{nobs}{hhh4}(object, ...)
@@ -69,13 +80,13 @@ see \vignette{hhh4_spacetime}.
     negative binomial distribution is transformed from internal scale (-log)
     to standard scale, where zero corresponds to a Poisson distribution. 
   }
-  \item{se}{logical switch indicating if standard errors are required}
-  \item{idx2Exp}{integer vector selecting the parameters
-    which should be returned on exp-scale.
-    Alternatively, \code{idx2Exp = TRUE} will exp-transform all
+  \item{se}{a logical value indicating if standard errors are required.}
+  \item{idx2Exp}{integer or character vector selecting parameters
+    that should be exponentiated, or \code{NULL} for none.
+    The special value \code{idx2Exp = TRUE} will \code{exp}-transform all
     parameters except for those associated with \code{log()} covariates
     or already affected by \code{reparamPsi} or \code{amplitudeShift}.}
-  \item{amplitudeShift}{logical switch indicating whether the parameters
+  \item{amplitudeShift}{a logical value indicating whether the parameters
    for sine/cosine terms modelling seasonal patterns 
    (see \code{\link{addSeason2formula}}) should be transformed
    to an amplitude/shift formulation.}
@@ -93,10 +104,21 @@ see \vignette{hhh4_spacetime}.
     corresponding global intercepts of the \emph{log}-linear predictors.
     Setting \code{intercept=TRUE} adds these global intercepts to the
     result (and implies \code{tomatrix=TRUE}).}
+  \item{effects}{a character vector specifying the groups of parameters
+    to tabulate. The default is to include \code{"fixed"} effects
+    (\code{fixef(x)}) and only the variance parameters (\code{x$Sigma})
+    of \code{\link{ri}} terms (\code{"random"}, alias: \code{"ran_pars"}),
+    if any.  Additionally, \code{"\link{ri}"} (alias: \code{"ran_vals"})
+    is available to include the unit-specific intercepts \code{ranef(x)}.}
+  \item{conf.int}{a logical value indicating if confidence intervals
+    should be added as columns \code{"conf.low"} and \code{"conf.high"}
+    (\CRANpkg{broom} convention). This uses the \code{confint} method,
+    so gives Wald-type intervals, including for parameters and standard
+    errors transformed using the delta method.}
   \item{parm}{a vector of numbers or names, specifying which parameters 
     are to be given confidence intervals. If missing, all parameters
     are considered.}
-  \item{level}{the confidence level required.}
+  \item{conf.level,level}{the confidence level required.}
   \item{type}{the type of residuals which should be returned. The
     alternatives are \code{"deviance"} (default), \code{"pearson"},
     and \code{"response"}.}
@@ -109,6 +131,22 @@ see \vignette{hhh4_spacetime}.
   \code{ranef}, whereas \code{fixef} returns the fixed parameters.
   The \code{coeflist}-method extracts the model coefficients in a list
   (by parameter group).
+
+  The experimental \code{tidy.hhh4} function returns the (requested)
+  parameters in a data frame with column names following the
+  \CRANpkg{broom} convention and an extra \code{component} column
+  (with possible values \code{"ar"}, \code{"ne"}, \code{"end"},
+  \code{"weights"}, \code{"dispersion"}) to discriminate parameters.
+  This column is especially important for post-processing with,
+  e.g., \CRANpkg{modelsummary}, which will need
+  \code{shape = component + term ~ model} (or even \samp{+ unit}),
+  as the \code{term} column alone does not uniquely identify
+  parameters (there is one \code{"(Intercept)"} per component).
+  If any non-fixed effects are present, an \code{effect} column
+  is included to categorize parameters of \code{"fixed"} and
+  \code{"random"} effects, and unit-specific \code{"ri"} values.
+  If \code{idx2Exp} was used, an additional logical column
+  \code{exp} indicates exp-transformed parameters.
 
   The \code{\link{formula}}-method returns the formulae used for the
   three log-linear predictors in a list with elements \code{"ar"},
@@ -128,8 +166,11 @@ see \vignette{hhh4_spacetime}.
   variance-covariance matrix of the \emph{regression} parameters.
   The estimated variance-covariance matrix of random effects is
   available as \code{object$Sigma}.
+
   The \code{\link{confint}}-method returns Wald-type confidence
-  intervals (assuming asymptotic normality).
+  intervals (assuming asymptotic normality). Note that \code{idx2Exp}
+  gives (symmetric) Wald intervals for the exponentiated parameters
+  based on the delta method, not \code{exp(CI)}.
 
   The \code{\link{residuals}}-method extracts raw (\code{"response"}) or
   \code{"deviance"} or standardized (\code{"pearson"})

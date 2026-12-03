@@ -6,8 +6,9 @@ Identify Endemic Components in an Intensity Model
 }
 
 \description{
-The special function \code{cox} marks terms in formulae of the functions
-\code{\link{twinSIR}} and \code{\link{simEpidata}} as endemic components,
+\code{cox()} \code{\link[=terms.formula]{terms}} are marked
+\dQuote{special} in formulae of the functions \code{\link{twinSIR}} and
+\code{\link{simEpidata}} to be interpreted as endemic components,
 i.e., variables acting multiplicatively on the baseline infection intensity.
 }
 
@@ -17,14 +18,6 @@ cox(x)
 \arguments{
 \item{x}{a variable from the modelled \code{\link{epidata}}.}
 }
-
-\details{
-Technically, this function is implemented as the \code{identity},
-\code{function(x) x}, and defined as \dQuote{special} in
-\code{\link{terms.formula}}.
-}
-
-\seealso{
-Usage in formulae of functions \code{\link{twinSIR}} and
-\code{\link{simEpidata}}.
+\value{
+the trivial \code{identity(x)}: it simply returns its argument.
 }

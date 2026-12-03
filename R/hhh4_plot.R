@@ -1,7 +1,7 @@
 ################################################################################
 ### Plot method(s) for fitted "hhh4" models
 ###
-### Copyright (C) 2010-2012 Michaela Paul, 2012-2025 Sebastian Meyer
+### Copyright (C) 2010-2012 Michaela Paul, 2012-2026 Sebastian Meyer
 ###
 ### This file is part of the R package "surveillance",
 ### free software under the terms of the GNU General Public License, version 2,
@@ -282,15 +282,14 @@ plotComponentPolygons <- function (x, y, col = 1:6, border = col, add = FALSE)
 
 plotHHH4_maps <- function (x,
     which = c("mean", "endemic", "epi.own", "epi.neighbours"),
-    prop = FALSE, main = which, zmax = NULL, col.regions = NULL,
+    prop = FALSE, main = which, zmax = NULL,
+    col.regions = hcl.colors(10, "Heat 2", rev = TRUE),
     labels = FALSE, sp.layout = NULL, ...,
     map = x$stsObj@map,  ## aspect = mapasp(map), # currently hard-coded
     meanHHH = NULL)
 {
     stopifnot(inherits(x, "hhh4"))
     which <- match.arg(which, several.ok = TRUE)
-    if (is.null(col.regions))
-        col.regions <- .hcl.colors(10)
 
     ## extract district-specific mean components
     if (is.null(meanHHH)) {
@@ -367,7 +366,9 @@ plotHHH4_maps <- function (x,
 ###
 
 plotHHH4_ri <- function (x, component, exp = FALSE,
-                         at = list(n = 10), col.regions = cm.colors(100),
+                         at = list(n = 10),
+                         col.regions = hcl.colors(99, "Blue-Red 2"),
+                         ## "Cyan-Magenta"/"Tropic" don't work for deutans
                          colorkey = TRUE, labels = FALSE, sp.layout = NULL,
                          ## aspect = mapasp(map), # currently hard-coded
                          gpar.missing = list(col="darkgrey", lty=2, lwd=2),
@@ -635,7 +636,7 @@ plotHHH4_season <- function (...,
             } else modifyList(defaults, x) # x might be a subset of parameters
         } else if (is.atomic(x)) {
             setNames(rep(list(x), length(defaults)), names(defaults))
-        } else stop("'", deparse(substitute(x)), "' is not suitably specified")
+        } else stop("'", deparse1(substitute(x)), "' is not suitably specified")
     }
 
     ## component-specific arguments
@@ -713,8 +714,7 @@ plotHHH4_season <- function (...,
         }, FUN.VALUE = numeric(period), USE.NAMES = TRUE)
         do.call("matplot",
                 c(list(seasons[["maxEV"]], xlim=xlim,
-                       ylim=if (is.null(ylim[["maxEV"]]))
-                       c(0,max(2,seasons[["maxEV"]])) else ylim[["maxEV"]],
+                       ylim=ylim[["maxEV"]] %||% c(0,max(2,seasons[["maxEV"]])),
                        xlab=xlab, ylab=ylab[["maxEV"]],
                        main=main[["maxEV"]]), matplot.args))
         if (is.list(refline.args))

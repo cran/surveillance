@@ -8,7 +8,7 @@
 
 \description{
   The function plots the fitted temporal or (isotropic) spatial
-  interaction function of a \code{twinstim} object.
+  interaction function of a \code{\link{twinstim}} object.
   The implementation is illustrated in Meyer et al. (2017, Section 3),
   see \vignette{twinstim}.
 }
@@ -18,7 +18,8 @@ iafplot(object, which = c("siaf", "tiaf"), types = NULL,
         scaled = c("intercept", "standardized", "no"), truncated = FALSE,
         log = "", conf.type = if (length(pars) > 1) "MC" else "parbounds",
         conf.level = 0.95, conf.B = 999, xgrid = 101,
-        col.estimate = rainbow(length(types)), col.conf = col.estimate,
+        col.estimate = hcl.colors(length(types), "Dark 3"),
+        col.conf = col.estimate,
         alpha.B = 0.15, lwd = c(3,1), lty = c(1,2),
         verticals = FALSE, do.points = FALSE,
         add = FALSE, xlim = NULL, ylim = NULL, xlab = NULL, ylab = NULL,
@@ -214,7 +215,7 @@ iafplot(imdepifit, "siaf", scaled=FALSE)
 # scaled version uses a Monte-Carlo-CI
 set.seed(1)  # result depends on .Random.seed
 iafplot(imdepifit, "siaf", scaled=TRUE, conf.type="MC", conf.B=199,
-        col.conf=gray(0.4), conf.level=NA)  # show MC samples
+        col.estimate=2, col.conf=8, conf.level=NA)  # show MC samples
 }
 
 \keyword{hplot}

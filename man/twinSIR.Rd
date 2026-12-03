@@ -304,9 +304,11 @@ plot(fit1)      # see also help("plot.twinSIR")
 checkResidualProcess(fit1)   # could be better
 
 # fit a piecewise constant baseline hazard rate with 3 intervals using 
-# _un_penalized ML and estimated coefs from fit1 as starting values 
+# _un_penalized ML and estimated coefs from fit1 as starting values,
+# without tracing
 fit2 <- twinSIR(~ household, data = hagelloch, nIntervals = 3,
-                optim.args = list(par = coef(fit1)[c(1,2,2,2)]))
+                optim.args = list(par = coef(fit1)[c(1,2,2,2)],
+                                  control = list(trace = 0)))
 summary(fit2)
 
 # fit a piecewise constant baseline hazard rate with 7 intervals

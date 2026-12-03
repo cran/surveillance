@@ -1,5 +1,6 @@
 \name{algo.quality}
 \alias{algo.quality}
+\alias{print.algoQV}
 \alias{xtable.algoQV}
 \title{Computation of Quality Values for a Surveillance System Result}
 \description{
@@ -54,8 +55,8 @@ quality # the list is printed in matrix form
 
 \dontshow{.opt <- options(xtable.comment = FALSE)}
 # Format as an "xtable", which is printed with LaTeX markup (by default)
-if (require("xtable"))
-  xtable(quality)
+if (requireNamespace("xtable"))
+  xtable::xtable(quality)
 \dontshow{options(.opt)}
 }
 \keyword{misc}

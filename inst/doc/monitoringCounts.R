@@ -4,7 +4,6 @@ dir.create("plots", showWarnings=FALSE)
 dir.create("monitoringCounts-cache", showWarnings=FALSE)
 ## load packages
 library('surveillance')
-library('gamlss')
 
 ## ----echo=FALSE--------------------------------------------------------------------
 data("salmNewport")
@@ -18,10 +17,10 @@ all.equal(observed(salmNewport),
 ## ----echo=FALSE--------------------------------------------------------------------
 # This code is the one used for the Salmon et al. (2016) JSS article.
 # Using this code all examples from the article can be reproduced.
-# computeALL is FALSE to avoid the computationally intensive parts
+# computeALL defaults to FALSE to avoid the computationally intensive parts
 # of the code (simulations to find a threshold value for categoricalCUSUM,
 # INLA-driven BODA) but one can set it to TRUE to have it run.
-computeALL <- FALSE
+computeALL <- isTRUE(as.logical(Sys.getenv("_R_SURVEILLANCE_ALL_EXAMPLES_", FALSE)))
 
 ## ----NewportPlot-simple, fig.keep = 'none'-----------------------------------------
 plot(salmNewport, type = observed ~ time,
@@ -152,33 +151,31 @@ salmGlrnb <- glrnb(salmNewportGermany, control = control)
 
 ## ----cat---------------------------------------------------------------------------
 data("salmHospitalized")
-isoWeekYearData <- isoWeekYear(epoch(salmHospitalized))
-dataBefore2013 <- which(isoWeekYearData$ISOYear < 2013)
-data2013 <- which(isoWeekYearData$ISOYear == 2013)
-dataEarly2014 <- which(isoWeekYearData$ISOYear == 2014
-                       & isoWeekYearData$ISOWeek <= 4)
-phase1 <- dataBefore2013
-phase2 <- c(data2013, dataEarly2014)
-
-salmHospitalized.df <- cbind(as.data.frame(salmHospitalized),
-                             weekNumber = isoWeekYearData$ISOWeek)
-names(salmHospitalized.df) <- c("y", "t", "state", "alarm", "upperbound", "n",
-                                "freq", "epochInPeriod", "weekNumber")
+salmHospitalized.df <- with(
+    tidy.sts(salmHospitalized),
+    ## select and rename columns:
+    data.frame(y = observed, n = population, t = epoch,
+               year = year, weekNumber = epochInYear,
+               epochInPeriod = epochInPeriod)
+)
+phase1 <- with(salmHospitalized.df, which(year < 2013))
+phase2 <- with(salmHospitalized.df,
+               which((year == 2013) | (year == 2014 & weekNumber <= 4)))
 
 ## ----catbis, results='hide'--------------------------------------------------------
-vars <- c( "y", "n", "t", "epochInPeriod", "weekNumber")
+library("gamlss")
 m.bbin <- gamlss(cbind(y, n-y) ~ 1 + t
                  + sin(2 * pi * epochInPeriod) + cos(2 * pi * epochInPeriod)
                  + sin(4 * pi * epochInPeriod) + cos(4 * pi * epochInPeriod)
                  + I(weekNumber == 1) + I(weekNumber == 2),
                  sigma.formula =~ 1,
                  family = BB(sigma.link = "log"),
-                 data = salmHospitalized.df[phase1, vars])
+                 data = salmHospitalized.df[phase1,])
 
 ## ----cat2--------------------------------------------------------------------------
 R <- 2
 h <- 2
-pi0 <- predict(m.bbin, newdata = salmHospitalized.df[phase2, vars],
+pi0 <- predict(m.bbin, newdata = salmHospitalized.df[phase2,],
                type = "response")
 pi1 <- plogis(qlogis(pi0) + log(R))
 pi0m <- rbind(pi0, 1 - pi0)
@@ -217,7 +214,7 @@ h.grid <- seq(1, 10, by = 0.5)
 if (computeALL) {
 simone <- function(sts, h) {
   y <- rBB(length(phase2), mu = pi0m[1, , drop = FALSE],
-           bd = population(sts)[phase2, ],
+           bd = population(sts)[phase2, 1],
            sigma = exp(m.bbin$sigma.coefficients),
            fast = TRUE)
   observed(sts)[phase2, ] <- cbind(y, population(sts)[phase2, 1] - y)

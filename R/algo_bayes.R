@@ -94,8 +94,8 @@ algo.bayes <- function(disProgObj, control = list(range = range, b = 0, w = 6, a
     count <- count + 1
   }
   #Add name and data name to control object.
-  control$name <- paste("bayes(",control$w,",",control$w*control$actY,",",control$b,")",sep="")
-  control$data <- paste(deparse(substitute(disProgObj)))
+  control$name <- paste0("bayes(",control$w,",",control$w*control$actY,",",control$b,")")
+  control$data <- deparse1(substitute(disProgObj))
 
   # return alarm and upperbound vectors
   result <- list(alarm = alarm, upperbound = upperbound, disProgObj=disProgObj,control=control)

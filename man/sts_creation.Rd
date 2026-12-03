@@ -29,6 +29,10 @@ one also gets the (1-alpha) quantile for each timepoint (can be interpreted
 as an in-control upperbound for in-control values).
 The baseline and outbreaks are created as in Noufaily et al. (2012).
 }
+\value{
+a univariate \code{"\linkS4class{sts}"} time series
+along the (weekly) \code{dates}.
+}
 \examples{
 set.seed(12345)
 # Time series parameters

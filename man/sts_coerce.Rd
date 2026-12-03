@@ -46,13 +46,14 @@ x
 ## direct "sts" construction gives the same:
 (x2 <- sts(counts, start = start(z), frequency = frequency(z)))
 \dontshow{stopifnot(identical(x, x2))}
-
+\dontshow{## IGNORE_RDIFF_BEGIN}% 'Enhances' may not be installed
 ## conversion of "sts" objects to the "xts" class
-if (require("xts")) {
-    y <- as.xts(x)
+if (requireNamespace("xts")) {
+    y <- xts::as.xts(x)
     print(head(y))
     plot(y)
 }
+\dontshow{## IGNORE_RDIFF_END}
 }
 
 \keyword{ts}

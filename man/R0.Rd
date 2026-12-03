@@ -178,11 +178,11 @@ parsamples <- MASS::mvrnorm(B, mu=coef(simplefit), Sigma=vcov(simplefit))
 
 ## for each sample compute the 'meanR0ByType'
 meansMC <- apply(parsamples, 1, meanR0ByType)
-
+\dontshow{## IGNORE_RDIFF_BEGIN}% cisMC is platform-dependent if vcov() is
 ## get the quantiles and print the result
 cisMC <- apply(cbind(meansMLE, meansMC), 1, quantile, probs=c(0.025,0.975))
 print(rbind(MLE=meansMLE, cisMC))
-
+\dontshow{## IGNORE_RDIFF_END}
 
 ### R0 for a simple epidemic model
 ### without epidemic covariates, i.e., all individuals are equally infectious

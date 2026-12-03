@@ -142,7 +142,7 @@ scaleNEweights.list <- function (weights, scale = NULL, normalize = FALSE)
 
 ### checks for a fixed matrix/array
 
-checkWeightsArray <- function (W, nUnits, nTime, name = deparse(substitute(W)),
+checkWeightsArray <- function (W, nUnits, nTime, name = deparse1(substitute(W)),
                                check0diag = FALSE, islands = FALSE)
 {
     if (!is.array(W) || !(length(dim(W)) %in% 2:3))
@@ -191,14 +191,14 @@ checkWeights <- function (weights, nUnits, nTime,
                           nbmat, data,  # only used for parametric weights
                           check0diag = FALSE)
 {
-    name <- deparse(substitute(weights)) # "control$ne$weights"
+    name <- deparse1(substitute(weights)) # "control$ne$weights"
 
     ## check specification
     testweights <- if (is.array(weights)) weights else {
         if (is.list(weights) && checkWeightsFUN(weights)
             && checkNeighbourhood(nbmat)) {
             if (all(nbmat %in% 0:1))
-                warning("'", deparse(substitute(nbmat)),
+                warning("'", deparse1(substitute(nbmat)),
                         "' is binary (should contain",
                         " general neighbourhood orders)")
             weights$w(weights$initial, nbmat, data)

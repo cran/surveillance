@@ -237,8 +237,9 @@ hhh4(stsObj,
   }
   are log-linear predictors incorporating time-/unit-specific
   covariates. They may also contain unit-specific random intercepts
-  as proposed by Paul and Held (2011). The endemic mean is usually
-  modelled proportional to a unit-specific offset \eqn{e_{it}}{e_it}
+  (\code{\link{ri}}) as proposed by Paul and Held (2011),
+  see also the Examples below.  The endemic mean is usually modelled
+  proportional to a unit-specific \code{offset} \eqn{e_{it}}{e_it}
   (e.g., population numbers or fractions); it is possible to include
   such multiplicative offsets in the epidemic components as well.
   The \eqn{w_{ji}}{w_ji} are transmission weights reflecting the flow of
@@ -263,7 +264,14 @@ hhh4(stsObj,
 }
 
 \seealso{
-  See the special functions \code{\link{fe}}, \code{\link{ri}} and the
+  \code{\link{summary.hhh4}} with related standard methods for
+  showing/extracting parameters and goodness-of-fit statistics,
+  \code{\link{plot.hhh4}} for several types of figures,
+  \code{\link{pit.hhh4}} to assess calibration,
+  \code{\link{simulate.hhh4}} for simulation, and
+  \code{\link{update.hhh4}} to fit a modified model.
+
+  See the special functions \code{\link{fe}} and \code{\link{ri}} with the
   examples below for how to specify unit-specific effects.
 
   Further details on the modelling approach and illustrations of its
@@ -294,7 +302,7 @@ model1 <- list(ar = list(f = ~1), end = list(f = f.end), family = "NegBin1")
 ## fit this model to the data
 res <- hhh4(salmonella, model1)
 ## summarize the model fit
-summary(res, idx2Exp=1, amplitudeShift=TRUE, maxEV=TRUE)
+summary(res, idx2Exp="ar.1", amplitudeShift=TRUE, maxEV=TRUE)
 plot(res)
 plot(res, type = "season", components = "end")
 
@@ -345,15 +353,22 @@ fluMenFit <- hhh4(fluMen, control = list(
     ne = list(f = ~ 1, weights = WfluMen),
     end = list(f = f.end_fluMen),
     family = "NegBinM"))
-summary(fluMenFit, idx2Exp=1:3)
-plot(fluMenFit, type = "season", components = "end", unit = 1)
-plot(fluMenFit, type = "season", components = "end", unit = 2)
-\dontshow{
-    ## regression test for amplitude/shift transformation of sine-cosine pairs
-    ## coefficients were wrongly matched in surveillance < 1.18.0
-    stopifnot(coef(fluMenFit, amplitudeShift = TRUE)["end.A(2 * pi * t/52).meningococcus"] == sqrt(sum(coef(fluMenFit)[paste0("end.", c("sin","cos"), "(2 * pi * t/52).meningococcus")]^2)))
-}
 
+summary(fluMenFit, idx2Exp=1:3)
+## Extract (transformed) coefficients as a data frame:
+tidy.hhh4(fluMenFit, amplitudeShift=TRUE)
+
+## Estimated seasonality is easier to grasp visually:
+plot(fluMenFit, type = "season", components = "end", unit = "influenza")
+plot(fluMenFit, type = "season", components = "end", unit = "meningococcus")
+\dontshow{
+## regression test for amplitude/shift transformation of sine-cosine pairs
+## (coefficients were wrongly matched in surveillance < 1.18.0)
+stopifnot(all.equal(
+    coef(fluMenFit, amplitudeShift = TRUE)[["end.A(2 * pi * t/52).meningococcus"]],
+    sqrt(sum(coef(fluMenFit)[paste0("end.", c("sin","cos"), "(2 * pi * t/52).meningococcus")]^2))
+))
+}
 
 ### weekly counts of measles, Weser-Ems region of Lower Saxony, Germany
 
@@ -457,7 +472,6 @@ gridExtra::grid.arrange(
 
 plot(fluFit, type = "neweights", xlab = "adjacency order")
 }
-
 
 ########################################################################
 ## An endemic-only "hhh4" model can also be estimated using MASS::glm.nb

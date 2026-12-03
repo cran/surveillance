@@ -86,12 +86,16 @@ outbreakP <- function(sts, control=list(range = range, k=100,
 }
 
 
+if (FALSE) { # never documented and exported
+
 #HMM wrapper
 hmm <- function(sts, control=list(range=NULL, noStates=2, trend=TRUE, noHarmonics=1,covEffectEqual=FALSE),...) {
   if (sts@epochAsDate) {
     warning("algo.hmm currently can't handle Date entries. Computing reference values based on freq")
   }
   wrap.algo(sts,algo="algo.hmm",control=control,...)
+}
+
 }
 
 
@@ -114,9 +118,8 @@ glrnb <- function(sts, control = list(range=range,c.ARL=5, mu0=NULL, alpha=0,
 }
 
 
+if (FALSE) {# never documented and exported
 
-#### this code definitely needs some more documentation -- wrap.algo atm is
-# 100% without docu
 #Rogerson wrapper
 # theta0t now has to be a matrix
 #library(surveillance)
@@ -137,7 +140,7 @@ rogerson <- function(sts, control = list(range=range, theta0t=NULL,
     if (is.null(control[["nt",exact=TRUE]])) {
       control$nt <- sts@populationFrac[control$range,k]
     } else {
-      if (!all.equal(sts@populationFrac[control$range,k],control$nt[,k])) {
+      if (!isTRUE(all.equal(sts@populationFrac[control$range,k],control$nt[,k]))) {
         warning("Warning: nt slot of control specified, but specified population differs.")
       } else {
         control$nt <- control$nt[,k]
@@ -155,4 +158,4 @@ rogerson <- function(sts, control = list(range=range, theta0t=NULL,
   wrap.algo(sts,algo="algo.rogerson",control=control,control.hook=control.hook,...)
 }
 
-
+}

@@ -323,12 +323,13 @@ if (surveillance.options("allExamples")) {
   plot(districtsD)
   plot(stateD, add=TRUE, border=2, lwd=2)
 }
-
+\dontshow{## IGNORE_RDIFF_BEGIN}% timings
 ### simulate from the fitted model, only over the first 90 days (for speed)
 nsim <- 10
 \dontshow{if (!interactive()) nsim <- 2}% faster checks
 sims <- simulate(imdepifit, nsim=nsim, seed=1, data=imdepi, T=90,
                  tiles=districtsD, simplify=TRUE)
+\dontshow{## IGNORE_RDIFF_END}
 sims
 
 ## plot event times for a random selection of 4 simulations

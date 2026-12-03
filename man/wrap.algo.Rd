@@ -6,7 +6,6 @@
 \alias{glrpois}
 \alias{glrnb}
 \alias{outbreakP}
-%% FIXME: hmm and rogerson are currently undocumented and unexported
 %\alias{hmm}
 %\alias{rogerson}
 \encoding{latin1}

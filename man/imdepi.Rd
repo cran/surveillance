@@ -160,12 +160,12 @@ str(marks(imdepi))
 # there is an update-method which assures that the object remains valid
 # when changing parameters like eps.s, eps.t or qmatrix
 update(imdepi, eps.t = 20)
-
-# Summary
+\dontshow{## IGNORE_RDIFF_BEGIN}% "NA's" in R < 4.6.0
+# Summarize event data
 s <- summary(imdepi)
 s
 str(s)
-
+\dontshow{## IGNORE_RDIFF_END}
 # Step function of number of infectives
 plot(s$counter, xlab = "Time [days]",
      ylab = "Number of infectious individuals",

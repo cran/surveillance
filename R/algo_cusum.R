@@ -123,7 +123,7 @@ algo.cusum <- function(disProgObj, control = list(range=range, k=1.04, h=2.26, m
   
   #Add name and data name to control object.
   control$name <- paste("cusum:", control$trans)
-  control$data <- paste(deparse(substitute(disProgObj)))
+  control$data <- deparse1(substitute(disProgObj))
   control$m    <- m
 
   # return alarm and upperbound vectors

@@ -1,7 +1,7 @@
 %\VignetteIndexEntry{hhh4 (spatio-temporal): Endemic-epidemic modeling of areal count time series}
 %\VignetteEngine{knitr::knitr}
 %% additional dependencies beyond what is required for surveillance anyway:
-%\VignetteDepends{surveillance, xtable, lattice, gsl, colorspace, gridExtra, scales, fanplot, hhh4contacts}
+%\VignetteDepends{surveillance, xtable, lattice, gsl, gridExtra, scales, fanplot}
 
 <<setup, cache = FALSE, include = FALSE, purl = FALSE>>=
 ## purl=FALSE => not included in the tangle'd R script
@@ -291,8 +291,9 @@ plot(measlesWeserEms, type = observed ~ unit,
 The overall time-series plot in Figure~\ref{fig:measlesWeserEms-1} reveals strong
 seasonality in the data with slightly different patterns in the two years.
 The spatial plot in Figure~\ref{fig:measlesWeserEms-2} is a tweaked \code{spplot}
-(package \CRANpkg{sp}) with colors from \CRANpkg{colorspace} \citep{R:colorspace} using
-$\sqrt{}$-equidistant cut points.
+(package \CRANpkg{sp}) with ``heat'' colors from \CRANpkg{colorspace}
+\citep{R:colorspace} % now internalized as surveillance:::heat33
+using $\sqrt{}$-equidistant cut points.
 
 The default plot \code{type} is \code{observed ~ time | unit} and displays
 the district-specific time series. Here we show the output of the
@@ -788,8 +789,8 @@ exp(ranef(measlesFit_ri, intercept = TRUE)["03403", "ar.ri(iid)"])
 @
 However, this district seems to import more cases from other districts than explained by its
 population (Figure~\ref{fig:measlesFit_ri_map-2}).
-In Figure~\ref{fig:measlesFit_ri_map-3}, the two districts without any reported
-measles cases (03401 and 03405) appear in cyan, which means that they
+In Figure~\ref{fig:measlesFit_ri_map-3}, the two north-eastern districts
+without any reported measles cases (03401 and 03405)
 exhibit a relatively low endemic incidence after adjusting for the
 population and susceptible proportion.
 Such districts could be suspected of a larger amount of underreporting.
@@ -1094,9 +1095,16 @@ for further examples.
 
 <<Rbib, include = FALSE, purl = FALSE>>=
 ## create automatic references for R packages
-knitr::write_bib( # produces UTF-8
-    c("MASS", "Matrix", "colorspace", "gridExtra", "lattice", "sp", "fanplot", "hhh4contacts"),
-    file = "hhh4_spacetime-R.bib", tweak = FALSE, prefix = "R:")
+## in UTF-8 encoding even in a Latin-1 locale
+writeLines(
+    enc2utf8(unlist(lapply(
+        c("MASS", "Matrix", "fanplot", "gridExtra", "lattice", "sp"),
+        function (pkg) {
+            bib <- citation(pkg, auto = TRUE) # avoid flaky R-Forge URLs
+            bib$key <- paste0("R:", pkg)
+            toBibtex(bib)
+        }))),
+    "hhh4_spacetime-R.bib", useBytes = TRUE)
 @
 
 % also using the installed bibliography (shared with the Rd system)

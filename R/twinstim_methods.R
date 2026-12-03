@@ -2,7 +2,7 @@
 ### Methods for objects of class "twinstim", specifically:
 ### vcov, logLik, print, summary, plot, R0, residuals, update, terms, all.equal
 ###
-### Copyright (C) 2009-2019,2022 Sebastian Meyer
+### Copyright (C) 2009-2019,2022,2026 Sebastian Meyer
 ### (except where otherwise noted)
 ###
 ### This file is part of the R package "surveillance",
@@ -13,8 +13,7 @@
 ## extract the link function used for the epidemic predictor (default: log-link)
 .epilink <- function (x)
 {
-    link <- attr(x$formula$epidemic, "link")
-    if (is.null(link)) "log" else link
+    attr(x$formula$epidemic, "link") %||% "log"
 }
 
 ### don't need a specific coef-method (identical to stats:::coef.default)
@@ -67,11 +66,15 @@ extractAIC.twinstim <- function (fit, scale, k = 2, ...)
 ## Number of events (excluding the prehistory)
 nobs.twinstim <- function (object, ...) length(object$fitted)
 
+## ellipsize bulky start vector, often from update() and platform-dependent
+.truncate_start <- function (cl)
+    if (hasName(cl, "start")) `[[<-`(cl, "start", quote(....)) else cl
+
 ## print-method
 print.twinstim <- function (x, digits = max(3, getOption("digits") - 3), ...)
 {
     cat("\nCall:\n")
-    print.default(x$call)
+    print.default(.truncate_start(x$call))
     cat("\nCoefficients:\n")
     print.default(format(coef(x), digits=digits), print.gap = 2, quote = FALSE)
     cat("\nLog-likelihood: ", format(logLik(x), digits=digits), "\n", sep = "")
@@ -145,7 +148,7 @@ print.summary.twinstim <- function (x,
     q <- nrow(x$coefficients.gamma)
     niafpars <- nrow(x$coefficients.iaf)
     cat("\nCall:\n")
-    print.default(x$call)
+    print.default(.truncate_start(x$call))
     if (nbeta > 0L) {
         cat("\nCoefficients of the endemic component:\n")
         printCoefmat(x$coefficients.beta, digits = digits,
@@ -547,7 +550,7 @@ residuals.twinstim <- function (object, ...)
                   " -> calculate it now ...")
           res <- with(modelenv, LambdagEvents(cumCIF.pb = interactive()))
           try({
-              objname <- deparse(substitute(object))
+              objname <- deparse1(substitute(object))
               object$tau <- res
               assign(objname, object, envir = parent.frame())
               message("Note: added the 'tau' component to object '", objname,

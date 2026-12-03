@@ -65,12 +65,13 @@ plotHHH4_maxEV(...,
 getMaxEV(x)
 
 plotHHH4_maps(x, which = c("mean", "endemic", "epi.own", "epi.neighbours"),
-              prop = FALSE, main = which, zmax = NULL, col.regions = NULL,
+              prop = FALSE, main = which, zmax = NULL,
+              col.regions = hcl.colors(10, "Heat 2", rev = TRUE),
               labels = FALSE, sp.layout = NULL, ...,
               map = x$stsObj@map, meanHHH = NULL)
 
 plotHHH4_ri(x, component, exp = FALSE,
-            at = list(n = 10), col.regions = cm.colors(100),
+            at = list(n = 10), col.regions = hcl.colors(99, "Blue-Red 2"),
             colorkey = TRUE, labels = FALSE, sp.layout = NULL,
             gpar.missing = list(col = "darkgrey", lty = 2, lwd = 2),
             ...)
@@ -227,7 +228,7 @@ plotHHH4_neweights(x, plotter = boxplot, ...,
   \item{col.regions}{a vector of colors used to encode the fitted
     component means (see \code{\link[lattice]{levelplot}}).
     For \code{plotHHH4_maps}, the length of this color vector also
-    determines the number of levels, using 10 heat colors by default.}
+    determines the number of levels (10 by default).}
   \item{colorkey}{a Boolean indicating whether to draw the color key.
     Alternatively, a list specifying how to draw it, see
     \code{\link[lattice]{levelplot}}.}

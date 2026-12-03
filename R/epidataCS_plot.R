@@ -1,7 +1,7 @@
 ################################################################################
 ### plot-method for "epidataCS" objects
 ###
-### Copyright (C) 2009-2015,2025 Sebastian Meyer
+### Copyright (C) 2009-2015,2025-2026 Sebastian Meyer
 ###
 ### This file is part of the R package "surveillance",
 ### free software under the terms of the GNU General Public License, version 2,
@@ -26,7 +26,8 @@ plot.epidataCS <- function (x, aggregate = c("time", "space"),
 
 epidataCSplot_time <- function (x, subset, by = type,
     t0.Date = NULL, breaks = "stgrid", freq = TRUE,
-    col = rainbow(nTypes), cumulative = list(), add = FALSE, mar = NULL,
+    col = hcl.colors(nTypes, "Set 2"), border = NA,
+    cumulative = list(), add = FALSE, mar = NULL,
     xlim = NULL, ylim = NULL, xlab = "Time", ylab = NULL, main = NULL,
     panel.first = abline(h=axTicks(2), lty=2, col="grey"),
     legend.types = list(), ...)
@@ -138,7 +139,8 @@ epidataCSplot_time <- function (x, subset, by = type,
 
     ## plot histogram (over all types)
     suppressWarnings( # about wrong AREAS if breaks are non-equidistant
-        plot(histdata, freq = freq, add = TRUE, col = col[typesEffective[1L]], ...)
+        plot(histdata, freq = freq, add = TRUE,
+             col = col[typesEffective[1L]], border = border, ...)
     )
     if (!add)  # doesn't work as expected when adding to plot with cumulative axis
         box()  # because white filling of bars might overdraw the initial box
@@ -151,7 +153,7 @@ epidataCSplot_time <- function (x, subset, by = type,
         )
         suppressWarnings( # about wrong AREAS if breaks are non-equidistant
             plot(.histdata, freq = freq, add = TRUE,
-                 col = col[typesEffective[typeIdx]], ...)
+                 col = col[typesEffective[typeIdx]], border = border, ...)
         )
     }
 
@@ -185,7 +187,8 @@ epidataCSplot_time <- function (x, subset, by = type,
     if (is.list(legend.types) && length(typesEffective) > 1) {
         legend.types <- modifyList(
             list(x="topleft", legend=typeNames[typesEffective],
-                 title=deparse(by, nlines = 1), fill=col[typesEffective]),
+                 title=deparse(by, nlines = 1), fill=col[typesEffective],
+                 border=border),
             legend.types)
         do.call("legend", legend.types)
     }
@@ -237,12 +240,8 @@ epidataCSplot_space <- function (x, subset, by = type, tiles = x$W, pop = NULL,
     typesEffective <- sort(unique(eventCoordsTypesCounts$type))
 
     ## point style
-    colTypes <- list(...)[["colTypes"]]  # backwards compatibility for < 1.8
-    if (is.null(colTypes)) {
-        colTypes <- rainbow(nTypes)
-    } else warning("argument 'colTypes' is deprecated; ",
-                   "use 'points.args$col' instead")
-    points.args <- modifyList(list(pch=1, col=colTypes, lwd=1, cex=0.5),
+    points.args <- modifyList(list(pch=1, col=hcl.colors(nTypes, "Dark 3"),
+                                   lwd=1, cex=0.5),
                               points.args)
     styleArgs <- c("pch", "col", "lwd")
     points.args[styleArgs] <- lapply(points.args[styleArgs],

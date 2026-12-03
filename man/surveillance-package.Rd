@@ -1,4 +1,4 @@
-% Process \Sexpr code at build time; like bib macros (not yet supported by pkgdown).
+% Process \Sexpr code at build time; like bib macros.
 \RdOpts{stage=build}
 % NOTE: in R 2.12.0 - 4.0.5, \RdOpts{} had no effect (PR#18073)
 
@@ -132,14 +132,16 @@
 }
 
 \seealso{
-  \url{https://surveillance.R-forge.R-project.org/}
+  Website: \url{https://EE-hub.codeberg.page/surveillance/}
 }
 
 \keyword{ package }
 
 \examples{
+\dontshow{## IGNORE_RDIFF_BEGIN}% --no-build-vignettes
 ## Additional documentation and illustrations of the methods are
 ## available in the form of package vignettes and demo scripts:
 vignette(package = "surveillance")
 demo(package = "surveillance")
+\dontshow{## IGNORE_RDIFF_END}
 }

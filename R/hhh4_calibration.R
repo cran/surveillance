@@ -21,7 +21,7 @@ calibrationTest.hhh4 <- function (x,
         ...)
 
     ## change "data.name" to be the name of the supplied model
-    res$data.name <- deparse(substitute(x))
+    res$data.name <- deparse1(substitute(x))
     res
 }
 
@@ -43,7 +43,7 @@ calibrationTest.oneStepAhead <- function (x, units = NULL, ...)
     }
 
     ## change "data.name" to be the name of the supplied "oneStepAhead" object
-    res$data.name <- deparse(substitute(x))
+    res$data.name <- deparse1(substitute(x))
     res
 
 }

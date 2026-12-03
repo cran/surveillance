@@ -176,11 +176,11 @@ as.epidata.default <- function(data, id.col, start.col, stop.col, atRiskY.col,
         if (is.character(colidx)) {
             colidx <- match(colidx, colnames(data))
             if (anyNA(colidx)) {
-                stop("'", colarg, " = ", deparse(cl[[colarg]]), "': ",
+                stop("'", colarg, " = ", deparse1(cl[[colarg]]), "': ",
                      "column does not exist in 'data'")
             }
         } else if (is.numeric(colidx) && any(colidx<1L | colidx>ncol(data))) {
-            stop("'", colarg, " = ", deparse(cl[[colarg]]), "': ",
+            stop("'", colarg, " = ", deparse1(cl[[colarg]]), "': ",
                  "column index must be in [1; ", ncol(data), "=ncol(data)]")
         }
         colidxs[[colarg]] <- colidx

@@ -27,7 +27,16 @@ coefW(object)
   \item{scale,normalize}{parameters of the \code{ne} component of
     \code{\link{hhh4}}.}
 }
+\value{
+  \code{getNEweights} returns a square numeric matrix.
+
+  \code{coefW} returns the \code{"neweights"} subset of the coefficient
+  vector with the prefix removed from its names.
+}
 \author{
   Sebastian Meyer
+}
+\seealso{
+  \code{example(\link{W_powerlaw})}
 }
 \keyword{utilities}

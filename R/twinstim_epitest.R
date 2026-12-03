@@ -64,8 +64,8 @@ epitest <- function (model, data, tiles, method = "time", B = 199,
     ## result template
     res <- list(
         method = "Likelihood Ratio Test for Space-Time Interaction",
-        data.name = paste0(deparse(substitute(data)),
-            "\ntwinstim:  ", deparse(substitute(model))),
+        data.name = paste0(deparse1(substitute(data)),
+            "\ntwinstim:  ", deparse1(substitute(model))),
         statistic = STATISTIC_D,
         parameter = c("df" = DF),
         p.value = PVAL_LRT

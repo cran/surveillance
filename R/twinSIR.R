@@ -463,8 +463,6 @@ twinSIR <- function (formula, data, weights, subset,
   } else {
     optim.args$par <- c(rep.int(1, px), rep.int(0, pz))
   }
-  message("Initial parameter vector:  ",
-          paste(format(optim.args$par, trim=TRUE), collapse=" "))
 
   ## Set names for theta
   names(optim.args$par) <- c(colnames(X), colnames(Z))
@@ -498,6 +496,10 @@ twinSIR <- function (formula, data, weights, subset,
     optimArgs$upper <- Inf
   }
 
+  if (optimControl$trace > 0)
+      message("Initial parameter vector:  ",
+              paste(format(optimArgs$par, trim=TRUE), collapse=" "))
+
   #Fit model using fixed smoothing parameter or use mixed model
   #representation to estimate lambda.smooth using marginal likelihood
   if (lambda.smooth == -1) {
@@ -518,7 +520,7 @@ twinSIR <- function (formula, data, weights, subset,
       iter <- 0
 
       #Loop until relative convergence or max-iteration reached
-      while ((abs(lambda.smooth-lambda.smoothOld)/lambda.smoothOld > reltol) &
+      while ((abs(lambda.smooth-lambda.smoothOld)/lambda.smoothOld > reltol) &&
              (iter < maxit)) {
         #Iteration begins
         iter <- iter + 1

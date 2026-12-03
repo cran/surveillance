@@ -150,7 +150,7 @@ categoricalCUSUM <- function(stsObj,
     stop("length of n has to be equal to number of columns in y")
   }
   ##Check if all n entries are the same
-  if (!all(apply(stsObj@populationFrac,1,function(x) all.equal(as.numeric(x),rev(as.numeric(x)))))) {
+  if (!all(apply(stsObj@populationFrac,1,function(x) isTRUE(all.equal(as.numeric(x),rev(as.numeric(x))))))) {
     stop("all entries for n have to be the same in populationFrac")
   }
 

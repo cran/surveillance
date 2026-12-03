@@ -44,7 +44,7 @@ farringtonFlexible(sts, control = list(
         prediction interval is calculated unlike the original method where it was a two-sided interval. The upper limit of this interval
         i.e. the \eqn{(1-\alpha)\cdot 100\%} quantile serves as an upperbound.}
     \item{\code{trend}}{Boolean indicating whether a trend should be included and kept in
-        case the conditions in the Farrington et. al. paper are met
+        case the conditions in the Farrington paper are met
         (see the results). If \code{false} then NO trend is fit.}
      \item{\code{pThresholdTrend}}{Threshold for deciding whether to keep trend in the model
 (0.05 in the original method, 1 advised in the improved method).}
@@ -60,7 +60,7 @@ farringtonFlexible(sts, control = list(
         the four weeks before that are too low.}
     \item{\code{powertrans}}{Power transformation to apply to the
         data if the threshold is to be computed with  the method described
-		in Farrington et al. (1996. Use either "2/3" for skewness correction (Default),
+		in Farrington et al. (1996). Use either "2/3" for skewness correction (Default),
         "1/2" for variance stabilizing transformation or "none" for no
         transformation.}
     \item{\code{fitFun}}{String containing the name of the fit

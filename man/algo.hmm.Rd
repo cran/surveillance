@@ -96,44 +96,49 @@
 }
 \seealso{\code{\link[msm:msm]{msm}}}
 \author{M. \enc{Höhle}{Hoehle}}
+
 \examples{
 #Simulate outbreak data from HMM
 set.seed(123)
 counts <- sim.pointSource(p = 0.98, r = 0.8, length = 3*52,
-                              A = 1, alpha = 1, beta = 0, phi = 0,
-                              frequency = 1, state = NULL, K = 1.5)
+                          A = 1, alpha = 1, beta = 0, phi = 0,
+                          frequency = 1, state = NULL, K = 1.5)
 
-\dontrun{
+if (surveillance.options("allExamples") && requireNamespace("msm")) {
 #Do surveillance using a two state HMM without trend component and
 #the effect of the harmonics being the same in both states. A sliding
 #window of two years is used to fit the HMM
 surv <- algo.hmm(counts, control=list(range=(2*52):length(counts$observed),
-                                   Mtilde=2*52,noStates=2,trend=FALSE,
-                                   covEffectsEqual=TRUE,extraMSMargs=list()))
+                                      Mtilde=2*52,noStates=2,trend=FALSE,
+                                      covEffectsEqual=TRUE,extraMSMargs=list()))
 plot(surv,legend.opts=list(x="topright"))
 }
+\dontshow{## IGNORE_RDIFF_BEGIN}% 'Suggests' may not be available
+if (requireNamespace("msm")) withAutoprint({
 
-if (require("msm")) {
 #Retrospective use of the function, i.e. monitor only the last time point
 #but use option saveHMMs to store the output of the HMM fitting
-surv <- algo.hmm(counts,control=list(range=length(counts$observed),Mtilde=-1,noStates=2,
-                          trend=FALSE,covEffectsEqual=TRUE, saveHMMs=TRUE))
+surv <- algo.hmm(counts, control=list(range=length(counts$observed),
+                                      Mtilde=-1,noStates=2,trend=FALSE,
+                                      covEffectsEqual=TRUE, saveHMMs=TRUE))
 
-#Compute most probable state using the viterbi algorithm - 1 is "normal", 2 is "outbreak".
-viterbi.msm(surv$control$hmms[[1]])$fitted
+#Compute most probable state using the Viterbi algorithm
+# 1 is "normal", 2 is "outbreak"
+mps <- msm::viterbi.msm(surv$control$hmms[[1]])$fitted
+mps
 
 #How often correct?
-tab <- cbind(truth=counts$state + 1 ,
-             hmm=viterbi.msm(surv$control$hmm[[1]])$fitted)
-table(tab[,1],tab[,2])
+tab <- data.frame(truth=counts$state + 1, hmm=mps)
+table(tab)
+
+})
+\dontshow{## IGNORE_RDIFF_END}
 }
-}
+
 \references{
   Y. Le Strat and F. Carrat, Monitoring Epidemiologic Surveillance Data using Hidden Markov Models (1999), Statistics in Medicine, 18, 3463--3478
 
-
   I.L. MacDonald and W. Zucchini, Hidden Markov and Other Models for Discrete-valued Time Series,  (1997), Chapman & Hall, Monographs on Statistics and applied Probability 70
-
 }
 
 \keyword{classif}

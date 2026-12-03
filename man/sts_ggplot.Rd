@@ -45,25 +45,23 @@ autoplot.sts(object, population = FALSE, units = NULL,
 \author{
   Sebastian Meyer
 }
-
 \seealso{
   \code{\link{stsplot_time}} for the traditional plots.
 }
 
 \examples{
-## compare traditional plot() with ggplot2-based autoplot.sts()
-if (requireNamespace("ggplot2")) {
-    data("measlesDE")
-    plot(measlesDE, units = 1:2)
+data("measlesDE")
+plot(measlesDE, units = 1:2)  # traditional graphics
+
+## compare this with a ggplot2-based autoplot()
+if (requireNamespace("ggplot2", quietly = TRUE))
     autoplot.sts(measlesDE, units = 1:2)
-}
 
 ## weekly incidence: population(measlesDE) gives population fractions,
 ## which we need to multiply by the total population
-if (require("ggplot2", quietly = TRUE)) {
+if (requireNamespace("ggplot2", quietly = TRUE))
     autoplot.sts(measlesDE, population = 1000000/82314906) +
-        ylab("Weekly incidence [per 1'000'000 inhabitants]")
-}
+        ggplot2::ylab("Weekly incidence [per 1'000'000 inhabitants]")
 }
 
 \keyword{hplot}

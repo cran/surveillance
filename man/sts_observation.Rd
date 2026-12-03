@@ -12,6 +12,9 @@ sts_observation(sts, dateObservation, cut = TRUE)
 \description{
 Function for creating an \code{\linkS4class{sts}} object with a given observation date.
 }
+\value{
+the modified \code{sts} object.
+}
 \examples{
 data("salmAllOnset")
 salmAllOnsety2014m01d20 <- sts_observation(salmAllOnset,

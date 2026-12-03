@@ -205,7 +205,7 @@ load(system.file("shapes", "districtsD.RData", package="surveillance"))
 # total intensity (using a rather sparse 'sgrid' for speed)
 intensityplot(imdepifit, which="total intensity",
               aggregate="space", tiles=districtsD, sgrid=500,
-              col.regions=rev(heat.colors(100)))
+              col.regions=rev(hcl.colors(100,"Oranges")))
 % soft-depends on 'sf' via longlat.scales -> is.projected, unless
 % scales=list(draw=FALSE)
 

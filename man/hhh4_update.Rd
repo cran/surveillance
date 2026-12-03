@@ -107,6 +107,20 @@ plot(fit0, type="fitted", names="fit0", par.settings=NULL)
 plot(fit1, type="fitted", names="fit1", par.settings=NULL)
 plot(fit0, fit1, type="season", components=c("end", "ar"), par.settings=NULL)
 par(opar)
+\dontshow{.opt <- options(digits = 4)}% avoid platform-specific Rdiff
+## extract coefficients as a data frame using the 'tidy' method
+tidy.hhh4(fit0, conf.int = TRUE)
+tidy.hhh4(fit1, conf.int = TRUE)
+
+## extract some goodness-of-fit statistics using the 'glance' method
+rbind(fit0 = glance.hhh4(fit0),
+      fit1 = glance.hhh4(fit1))
+
+## tidy() and glance() methods are registered via {generics}
+## to facilitate post-processing with other tools, for example
+# modelsummary::modelsummary(list(fit0, fit1),
+#                            shape = component + term ~ model)
+\dontshow{options(.opt)}
 }
 
 \keyword{models}

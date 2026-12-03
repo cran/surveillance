@@ -1,4 +1,4 @@
-# surveillance: Temporal and Spatio-Temporal Modeling and Monitoring of Epidemic Phenomena
+# surveillance: Spatio-Temporal Epidemic Modeling and Monitoring
 
 The open-source [R](https://www.R-project.org/) package **surveillance**
 implements statistical methods for the *modeling* and *monitoring* of
@@ -34,7 +34,7 @@ and -- slightly outdated --
   proposed likelihood ratio CUSUMs is available as function `LRCUSUM.runlength()`.
 
 See the
-[online reference index](https://surveillance.R-forge.R-project.org/pkgdown/reference/index.html#prospective-outbreak-detection)
+[online reference index](https://EE-hub.codeberg.page/surveillance/reference/index.html#prospective-outbreak-detection)
 for the complete list of algorithms.
 
 
@@ -58,10 +58,9 @@ These methods have also been used for COVID-19 surveillance, for example:
 
 [Meyer et al. (2017)](https://doi.org/10.18637/jss.v077.i11) provide a
 guide to the spatio-temporal modeling capabilities of **surveillance**.
-These so-called *endemic-epidemic* models have proven useful in a wide
-range of applications, also beyond epidemiology.
-A list of corresponding publications is maintained at
-<https://surveillance.R-forge.R-project.org/applications_EE.html>.
+These so-called *endemic-epidemic* models have proven useful in a
+[wide range of applications](https://EE-hub.codeberg.page/surveillance/articles/pkgdown/applications_EE.html),
+also beyond epidemiology.
 
 ### `twinstim()`
 - models a *spatio-temporal point pattern* of infective events
@@ -99,44 +98,44 @@ and a weight matrix.
 For evaluation purposes, the package contains several datasets derived from the
 [SurvStat@RKI](https://survstat.rki.de/) database maintained by the Robert Koch
 Institute in Germany.
-See the [online reference index](https://surveillance.R-forge.R-project.org/pkgdown/reference/index.html#datasets)
+See the [online reference index](https://EE-hub.codeberg.page/surveillance/reference/index.html#datasets)
 for the complete list of datasets.
 
 
 ## Installation
 
-The stable release version of **surveillance** is hosted on the
+The stable version of **surveillance** is released on the
 Comprehensive R Archive Network (CRAN) at
 <https://CRAN.R-project.org/package=surveillance>
-and can be installed via
+and can be installed as usual:
 
 ```R
 install.packages("surveillance")
 ```
 
-The development version of **surveillance** is hosted on R-Forge at
-<https://R-Forge.R-project.org/projects/surveillance/> in a Subversion
-(SVN) repository. It can be installed via
+The development version of **surveillance** is hosted in a
+[Git repository on Codeberg](https://codeberg.org/EE-hub/surveillance).
+An *experimental* development build can be installed from the
+[R-universe platform](https://ee-lib.r-universe.dev/surveillance):
 
 ```R
-install.packages("surveillance", repos = "https://R-Forge.R-project.org")
+setRepositories(name = "CRAN", addURLs = "https://ee-lib.r-universe.dev")  # EXPERIMENTAL
+install.packages("surveillance")
 ```
-
-Alternatively, a development build can be installed from the
-[R-universe](https://r-forge.r-universe.dev/surveillance) mirror of R-Forge.
 
 
 ## Feedback
 
 Contributions are welcome!
-Please report bugs via e-mail to `maintainer("surveillance")`.
+Please report bugs at <https://codeberg.org/EE-hub/surveillance/issues>
+or via e-mail to `maintainer("surveillance")`.
 
 Note that (large) new features are unlikely to be included in **surveillance**.
 Some extensions have already been developed in separate packages, for example
 [**hhh4contacts**](https://CRAN.R-project.org/package=hhh4contacts),
 [**HIDDA.forecasting**](https://hidda.github.io/forecasting/),
 [**hhh4addon**](https://github.com/jbracher/hhh4addon),
-and [**hhh4ZI**](https://github.com/Junyi-L/hhh4ZI).
+and [**hhh4ZI**](https://codeberg.org/EE-hub/hhh4ZI).
 
 
 ## Funding
@@ -163,6 +162,6 @@ The authors acknowledge financial support from the following institutions:
 
 The **surveillance** package is free and open-source software,
 and you are welcome to redistribute it under the terms of the
-[GNU General Public License, version 2](https://www.gnu.org/licenses/gpl-2.0.html).
+[GNU General Public License, version 2](https://www.R-project.org/Licenses/GPL-2).
 This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY.

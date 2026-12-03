@@ -10,6 +10,7 @@ Specify Formulae in a Random Effects HHH Model
 The special functions \code{fe} and \code{ri} are used to specify 
 unit-specific effects of covariates and random intercept terms, 
 respectively, in the component formulae of \code{\link{hhh4}}.
+They are not exported and not intended to be called directly.
 }
 
 \usage{
@@ -58,9 +59,11 @@ ri(type = c("iid","car"), corr = c("none", "all"),
     from a normal distribution with zero mean and variance 0.001.}
 }
 
-\seealso{
-\code{\link{addSeason2formula}}
+\value{
+a list structure characterizing the term for \code{\link{hhh4}}.
+}
 
+\seealso{
 \code{hhh4} model specifications in \vignette{hhh4},
 \vignette{hhh4_spacetime} or on the help page of
 \code{\link{hhh4}}.

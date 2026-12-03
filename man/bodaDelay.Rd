@@ -63,6 +63,11 @@ series \code{sts} and for each time point uses a Bayesian model of the negative 
 log link inspired by the work of Noufaily et al. (2012) and of Manitz and \enc{Höhle}{Hoehle} (2014). It allows delay-corrected aberration detection as explained in Salmon et al. (2015). A \code{reportingTriangle} has to be provided in the \code{control} slot.
 }
 
+\value{
+  the \code{sts} object with updated \code{\link{alarms}} and
+  \code{\link{upperbound}}, limited to \code{control$range}.
+}
+
 \examples{
 \dontrun{
 data("stsNewport")

@@ -163,7 +163,7 @@ knoxtest
 ## the proportion of close pairs is rather small (204/56280).
 \dontshow{.opt <- options(xtable.comment = FALSE)}
 ## contingency table in LaTeX
-if (require("xtable"))
+if (requireNamespace("xtable"))
   toLatex(knoxtest)
 \dontshow{options(.opt)}
 

@@ -2,7 +2,7 @@
 ### Endemic-epidemic modelling for univariate or multivariate
 ### time series of infectious disease counts (data class "sts")
 ###
-### Copyright (C) 2010-2012 Michaela Paul, 2012-2016,2019-2025 Sebastian Meyer
+### Copyright (C) 2010-2012 Michaela Paul, 2012-2016,2019-2026 Sebastian Meyer
 ###
 ### This file is part of the R package "surveillance",
 ### free software under the terms of the GNU General Public License, version 2,
@@ -333,7 +333,7 @@ setControl <- function (control, stsObj)
 
 
 # check whether or not one of the three components is included in the model
-isInModel <- function(formula, name=deparse(substitute(formula)))
+isInModel <- function(formula, name=deparse1(substitute(formula)))
 {
   term <- terms.formula(formula)
   if(attr(term,"response") > 0) stop(name, " cannot contain a response")
@@ -351,7 +351,7 @@ fe <- function(x,          # covariate
   nUnits <- ncol(stsObj)
 
   if(!is.numeric(x)){
-    stop("Covariate \'",deparse(substitute(x)),"\' is not numeric\n")
+    stop("covariate ", sQuote(deparse1(substitute(x))), " is not numeric")
   }
   lengthX <- length(x)
   if(lengthX == 1){
@@ -362,16 +362,16 @@ fe <- function(x,          # covariate
     mult <- "*"
   } else if(lengthX == nTime*nUnits){
     if(!is.matrix(x)){
-     stop("Covariate \'",deparse(substitute(x)),"\' is not a matrix\n")
+     stop("covariate ", sQuote(deparse1(substitute(x))), " is not a matrix")
     }
     # check dimensions of covariate
     if((ncol(x) != nUnits) | (nrow(x) != nTime)){
-     stop("Dimension of covariate \'",deparse(substitute(x)),"\' is not suitably specified\n")
+      stop("covariate ", sQuote(deparse1(substitute(x))), " has unsuitable dimensions")
     }
     terms <- x
     mult <- "*"
   } else {
-    stop("Covariate \'",deparse(substitute(x)),"\' is not suitably specified\n")
+    stop("covariate ", sQuote(deparse1(substitute(x))), " is not suitably specified")
   }
 
   intercept <- all(terms==1)
@@ -395,10 +395,10 @@ fe <- function(x,          # covariate
   if (is.null(initial)) {
     initial <- rep.int(0,dim.fe)
   } else if (length(initial) != dim.fe) {
-    stop("initial values for '",deparse(substitute(x)),"' must be of length ",dim.fe)
+    stop("initial values for '",deparse1(substitute(x)),"' must be of length ",dim.fe)
   }
 
-  name <- deparse(substitute(x))
+  name <- deparse1(substitute(x))
   if (unitSpecific)
       name <- paste(name, colnames(stsObj)[which], sep=".")
 
@@ -517,7 +517,7 @@ checkFormula <- function(f, component, data, stsObj)
       c(fe(1), list(offsetComp=component))
   } else {
       if (nVars==0)
-          stop("formula ", deparse(substitute(f)), " contains no variables")
+          stop("formula ", deparse1(substitute(f)), " contains no variables")
       NULL
   }
 
@@ -545,7 +545,7 @@ checkFormula <- function(f, component, data, stsObj)
   RI <- attr(term, "specials")$ri
   if (sum(unlist(res["intercept",])) + length(RI) > 1)
       stop("There can only be one intercept in the formula ",
-           deparse(substitute(f)))
+           deparse1(substitute(f)))
   for(i in RI)
       res <- cbind(res, c(
           eval(vars[[i]], envir=data),
@@ -633,9 +633,9 @@ interpretControl <- function (control, stsObj)
   initial.d <- if (is.list(ne$weights)) ne$weights$initial else numeric(0L)
   dim.d <- length(initial.d)
   names.d <- if (dim.d == 0L) character(0L) else {
-      paste0("neweights.", if (is.null(names(initial.d))) {
+      paste0("neweights.", names(initial.d) %||% {
           if (dim.d==1L) "d" else paste0("d", seq_len(dim.d))
-      } else names(initial.d))
+      })
   }
 
   ## determine all NA's
@@ -1263,16 +1263,16 @@ penFisher <- function(theta, sd.corr, model, attributes=FALSE)
         if (j != i)  # otherwise redundant (duplicate)
           hessian.FE.RE[idxFE==j,idxRE==i] <<- colSums(didj %m% Z.i)
 
-        if(length(Z.j)==1 & length(Z.i)==1){ # both iid
+        if(length(Z.j)==1 && length(Z.i)==1){ # both iid
           Z <- Z.i*Z.j
           hessian.RE.RE[which(idxRE==i),idxRE==j] <<- diag(colSums( didj %m% Z))
-        } else if(length(Z.j)==1 & length(Z.i)>1){         #*
+        } else if(length(Z.j)==1 && length(Z.i)>1){         #*
           Z.j <- diag(nrow=model$nUnits)
           for(k in seq_len(ncol(Z.j))){
             Z <- Z.i*Z.j[,k]
             hessian.RE.RE[idxRE==i,which(idxRE==j)[k]] <<- colSums( didj %m% Z)
           }
-        } else if(length(Z.j)>1 & length(Z.i)==1){         #*
+        } else if(length(Z.j)>1 && length(Z.i)==1){         #*
           Z.i <- diag(nrow=model$nUnits)
           for(k in seq_len(ncol(Z.i))){
             Z <- Z.i[,k]*Z.j
@@ -1999,7 +1999,7 @@ fitHHH <- function(theta, sd.corr, model,
       if (length(start) == 1 && method == "Nelder-Mead") {
           method <- "Brent"
           message("Switched optimizer from \"Nelder-Mead\" to \"Brent\"",
-                  " (dim(", deparse(substitute(start)), ")=1)")
+                  " (dim(", deparse1(substitute(start)), ")=1)")
       }
       list(paste("updateParams",
                  if (method %in% c("nlminb", "nlm"))

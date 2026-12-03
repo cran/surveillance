@@ -18,8 +18,8 @@ addSeason2formula(f = ~1, S = 1, period = 52, timevar = "t")
 }
   \item{S}{
   number of sine and cosine terms. If \code{S} is a vector, 
-  unit-specific seasonal terms are created.
-  
+  unit-specific seasonal terms are created using the special
+  \code{\link{fe}} syntax supported by \code{\link{hhh4}}.
 }
   \item{period}{
   period of the season, defaults to 52 for weekly data.
@@ -67,10 +67,6 @@ addSeason2formula(f = ~1, S = 1, period = 52, timevar = "t")
 }
 \author{
 M. Paul, with contributions by S. Meyer
-}
-
-\seealso{
-\code{\link{hhh4}}, \code{\link{fe}}, \code{\link{ri}}
 }
 
 \examples{
